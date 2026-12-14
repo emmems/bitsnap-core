@@ -61,6 +61,8 @@ export type TrackerOptions = {
   channel?: Channel;
   /** Default `sdk_react`. */
   source?: Source;
+  /** SDK identifier sent in envelopes (e.g. `bitsnap-react@1.44.0`). Default `bitsnap-core@<version>`. */
+  sdk?: string;
   /** Only honoured by the collector for `source: "dashboard"` (hashed user id). */
   visitorId?: string;
   /** Receives every valid envelope before it is queued, e.g. to forward it to the merchant's own tools. */
@@ -241,7 +243,7 @@ function build(options: TrackerOptions, win: Window & typeof globalThis): Tracke
   if (options.consentSource === "bitsnap") declareBitsnapConsent(win, key);
   else if (options.consentSource === "external") connectExternalConsent(win);
   const channel = options.channel ?? "embed";
-  const sdk = `bitsnap-core@${SDK_VERSION}`;
+  const sdk = options.sdk?.trim() || `bitsnap-core@${SDK_VERSION}`;
   const pageId = newPageId();
   const landing = parseUrl(win.location.href);
   let env: Env = options.env ?? "live";
