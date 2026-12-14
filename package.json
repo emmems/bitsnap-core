@@ -1,0 +1,167 @@
+{
+  "name": "@bitsnap/core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic, zero-React TypeScript SDK core for Bitsnap commerce, cart, catalog, express checkout, returns, contact, consent, and analytics.",
+  "license": "MIT",
+  "author": "Bitsnap",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emmems/bitsnap-core.git"
+  },
+  "homepage": "https://github.com/emmems/bitsnap-core#readme",
+  "bugs": {
+    "url": "https://github.com/emmems/bitsnap-core/issues"
+  },
+  "keywords": [
+    "bitsnap",
+    "commerce",
+    "ecommerce",
+    "cart",
+    "checkout",
+    "sdk",
+    "headless",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./cart": {
+      "import": {
+        "types": "./dist/cart/index.d.mts",
+        "default": "./dist/cart/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cart/index.d.ts",
+        "default": "./dist/cart/index.js"
+      }
+    },
+    "./catalog": {
+      "import": {
+        "types": "./dist/catalog/index.d.mts",
+        "default": "./dist/catalog/index.mjs"
+      },
+      "require": {
+        "types": "./dist/catalog/index.d.ts",
+        "default": "./dist/catalog/index.js"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/express/index.d.mts",
+        "default": "./dist/express/index.mjs"
+      },
+      "require": {
+        "types": "./dist/express/index.d.ts",
+        "default": "./dist/express/index.js"
+      }
+    },
+    "./returns": {
+      "import": {
+        "types": "./dist/returns/index.d.mts",
+        "default": "./dist/returns/index.mjs"
+      },
+      "require": {
+        "types": "./dist/returns/index.d.ts",
+        "default": "./dist/returns/index.js"
+      }
+    },
+    "./contact": {
+      "import": {
+        "types": "./dist/contact/index.d.mts",
+        "default": "./dist/contact/index.mjs"
+      },
+      "require": {
+        "types": "./dist/contact/index.d.ts",
+        "default": "./dist/contact/index.js"
+      }
+    },
+    "./consent": {
+      "import": {
+        "types": "./dist/consent/index.d.mts",
+        "default": "./dist/consent/index.mjs"
+      },
+      "require": {
+        "types": "./dist/consent/index.d.ts",
+        "default": "./dist/consent/index.js"
+      }
+    },
+    "./analytics": {
+      "import": {
+        "types": "./dist/analytics/index.d.mts",
+        "default": "./dist/analytics/index.mjs"
+      },
+      "require": {
+        "types": "./dist/analytics/index.d.ts",
+        "default": "./dist/analytics/index.js"
+      }
+    },
+    "./models": {
+      "import": {
+        "types": "./dist/models/index.d.mts",
+        "default": "./dist/models/index.mjs"
+      },
+      "require": {
+        "types": "./dist/models/index.d.ts",
+        "default": "./dist/models/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "cart": ["./dist/cart/index.d.ts"],
+      "catalog": ["./dist/catalog/index.d.ts"],
+      "express": ["./dist/express/index.d.ts"],
+      "returns": ["./dist/returns/index.d.ts"],
+      "contact": ["./dist/contact/index.d.ts"],
+      "consent": ["./dist/consent/index.d.ts"],
+      "analytics": ["./dist/analytics/index.d.ts"],
+      "models": ["./dist/models/index.d.ts"]
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify-package": "node scripts/verify-package.mjs",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run verify-package",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.10.0",
+    "@connectrpc/connect": "^2.1.0",
+    "@connectrpc/connect-web": "^2.1.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.4",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.4"
+  }
+}
