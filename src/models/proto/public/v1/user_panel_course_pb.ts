@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file public/v1/user_panel_course.proto.
  */
 export const file_public_v1_user_panel_course: GenFile = /*@__PURE__*/
-  fileDesc("CiFwdWJsaWMvdjEvdXNlcl9wYW5lbF9jb3Vyc2UucHJvdG8SDXB1YmxpY19hcGkudjEiRAoPUGFuZWxMb2NrUmVhc29uEhYKDmdhdGluZ190ZXN0X2lkGAEgASgJEhkKEWdhdGluZ190ZXN0X3RpdGxlGAIgASgJIrQCCg9QYW5lbENvdXJzZUl0ZW0SCgoCaWQYASABKAkSMAoEa2luZBgCIAEoDjIiLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VJdGVtS2luZBINCgV0aXRsZRgDIAEoCRIPCgdpc19mcmVlGAQgASgIEg4KBmxvY2tlZBgFIAEoCBI4Cgtsb2NrX3JlYXNvbhgGIAEoCzIeLnB1YmxpY19hcGkudjEuUGFuZWxMb2NrUmVhc29uSACIAQESEQoJY29tcGxldGVkGAcgASgIEhgKEGR1cmF0aW9uX3NlY29uZHMYCCABKAUSGgoNdGh1bWJuYWlsX3VybBgJIAEoCUgBiAEBEg4KBmdhdGluZxgKIAEoCEIOCgxfbG9ja19yZWFzb25CEAoOX3RodW1ibmFpbF91cmwicwoSUGFuZWxDb3Vyc2VTZWN0aW9uEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEi0KBWl0ZW1zGAQgAygLMh4ucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUl0ZW0i3wIKC1BhbmVsQ291cnNlEgoKAmlkGAEgASgJEiwKBHR5cGUYAiABKA4yHi5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlVHlwZRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIWCgljb3Zlcl91cmwYBSABKAlIAIgBARIVCg10b3RhbF9sZXNzb25zGAYgASgFEhkKEWNvbXBsZXRlZF9sZXNzb25zGAcgASgFEhgKEHByb2dyZXNzX3BlcmNlbnQYCCABKAUSMwoIc2VjdGlvbnMYCSADKAsyIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlU2VjdGlvbhIzCgtmaW5hbF9pdGVtcxgKIAMoCzIeLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VJdGVtEhYKDnJlc3VtZV9pdGVtX2lkGAsgASgJQgwKCl9jb3Zlcl91cmwiRAoZVXNlclBhbmVsR2V0Q291cnNlUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJIosBChpVc2VyUGFuZWxHZXRDb3Vyc2VSZXNwb25zZRItCgdzdWNjZXNzGAEgASgLMhoucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUgAEjQKB2ZhaWx1cmUYAiABKA4yIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlRmFpbHVyZUgAQggKBnJlc3VsdCJfCgpQYW5lbFZpZGVvEg8KB2hsc191cmwYASABKAkSFwoKcG9zdGVyX3VybBgCIAEoCUgAiAEBEhgKEGR1cmF0aW9uX3NlY29uZHMYAyABKAVCDQoLX3Bvc3Rlcl91cmwiRgoPUGFuZWxBdHRhY2htZW50EgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDAoEc2l6ZRgDIAEoAxILCgN1cmwYBCABKAkiTAoMUGFuZWxJdGVtUmVmEgoKAmlkGAEgASgJEjAKBGtpbmQYAiABKA4yIi5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlSXRlbUtpbmQigQQKC1BhbmVsTGVzc29uEgoKAmlkGAEgASgJEhIKCnNlY3Rpb25faWQYAiABKAkSDQoFdGl0bGUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSFAoMY29udGVudF9odG1sGAUgASgJEi0KBXZpZGVvGAYgASgLMhkucHVibGljX2FwaS52MS5QYW5lbFZpZGVvSACIAQESMwoLYXR0YWNobWVudHMYByADKAsyHi5wdWJsaWNfYXBpLnYxLlBhbmVsQXR0YWNobWVudBIuCgRwcmV2GAggASgLMhsucHVibGljX2FwaS52MS5QYW5lbEl0ZW1SZWZIAYgBARIuCgRuZXh0GAkgASgLMhsucHVibGljX2FwaS52MS5QYW5lbEl0ZW1SZWZIAogBARIRCgljb21wbGV0ZWQYCiABKAgSGAoQcG9zaXRpb25fc2Vjb25kcxgLIAEoBRIRCglteV9yYXRpbmcYDCABKAUSFgoOYXZlcmFnZV9yYXRpbmcYDSABKAISFAoMcmF0aW5nX2NvdW50GA4gASgFEjcKDnVybHNfZXhwaXJlX2F0GA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgDiAEBQggKBl92aWRlb0IHCgVfcHJldkIHCgVfbmV4dEIRCg9fdXJsc19leHBpcmVfYXQiVwoZVXNlclBhbmVsR2V0TGVzc29uUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEhEKCWxlc3Nvbl9pZBgDIAEoCSKLAQoaVXNlclBhbmVsR2V0TGVzc29uUmVzcG9uc2USLQoHc3VjY2VzcxgBIAEoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxMZXNzb25IABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIAEIICgZyZXN1bHQipwEKIlVzZXJQYW5lbFNhdmVMZXNzb25Qcm9ncmVzc1JlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIRCglsZXNzb25faWQYAyABKAkSEQoJY29tcGxldGVkGAQgASgIEhgKEHBvc2l0aW9uX3NlY29uZHMYBSABKAUSGAoQZHVyYXRpb25fc2Vjb25kcxgGIAEoBSKFAgojVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVzcG9uc2USTAoHc3VjY2VzcxgBIAEoCzI5LnB1YmxpY19hcGkudjEuVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAaUAoGUmVzdWx0EhEKCWNvbXBsZXRlZBgBIAEoCBIZChFjb21wbGV0ZWRfbGVzc29ucxgCIAEoBRIYChBwcm9ncmVzc19wZXJjZW50GAMgASgFQggKBnJlc3VsdCIoCgtQYW5lbENob2ljZRIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCSJPCg5QYW5lbE1jcUNvbmZpZxIrCgdjaG9pY2VzGAEgAygLMhoucHVibGljX2FwaS52MS5QYW5lbENob2ljZRIQCghtdWx0aXBsZRgCIAEoCCKCAQoTUGFuZWxUb2RvbGlzdENvbmZpZxI2CgVzdGVwcxgBIAMoCzInLnB1YmxpY19hcGkudjEuUGFuZWxUb2RvbGlzdENvbmZpZy5TdGVwGjMKBFN0ZXASCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSEAoIcmVxdWlyZWQYAyABKAgiNgoSUGFuZWxGaWxsR2FwQ29uZmlnEhAKCHRlbXBsYXRlGAEgASgJEg4KBmJsYW5rcxgCIAMoCSJBChRQYW5lbFNvcnRPcmRlckNvbmZpZxIpCgVpdGVtcxgBIAMoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxDaG9pY2UioQIKEVBhbmVsVGVzdFF1ZXN0aW9uEgoKAmlkGAEgASgJEg4KBnByb21wdBgCIAEoCRIOCgZwb2ludHMYAyABKAUSLAoDbWNxGAogASgLMh0ucHVibGljX2FwaS52MS5QYW5lbE1jcUNvbmZpZ0gAEjYKCHRvZG9saXN0GAsgASgLMiIucHVibGljX2FwaS52MS5QYW5lbFRvZG9saXN0Q29uZmlnSAASNQoIZmlsbF9nYXAYDCABKAsyIS5wdWJsaWNfYXBpLnYxLlBhbmVsRmlsbEdhcENvbmZpZ0gAEjkKCnNvcnRfb3JkZXIYDSABKAsyIy5wdWJsaWNfYXBpLnYxLlBhbmVsU29ydE9yZGVyQ29uZmlnSABCCAoGY29uZmlnIqsCCglQYW5lbFRlc3QSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSDgoGZ2F0aW5nGAQgASgIEh4KFnBhc3NfdGhyZXNob2xkX3BlcmNlbnQYBSABKAUSGAoQYXR0ZW1wdHNfYWxsb3dlZBgGIAEoBRIaCg1hdHRlbXB0c19sZWZ0GAcgASgFSACIAQESFQoNYXR0ZW1wdF9jb3VudBgIIAEoBRIaChJiZXN0X3Njb3JlX3BlcmNlbnQYCSABKAUSDgoGcGFzc2VkGAogASgIEjMKCXF1ZXN0aW9ucxgLIAMoCzIgLnB1YmxpY19hcGkudjEuUGFuZWxUZXN0UXVlc3Rpb25CEAoOX2F0dGVtcHRzX2xlZnQiUwoXVXNlclBhbmVsR2V0VGVzdFJlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIPCgd0ZXN0X2lkGAMgASgJIocBChhVc2VyUGFuZWxHZXRUZXN0UmVzcG9uc2USKwoHc3VjY2VzcxgBIAEoCzIYLnB1YmxpY19hcGkudjEuUGFuZWxUZXN0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSABCCAoGcmVzdWx0IiYKDlBhbmVsTWNxQW5zd2VyEhQKDHNlbGVjdGVkX2lkcxgBIAMoCSIqChNQYW5lbFRvZG9saXN0QW5zd2VyEhMKC2NoZWNrZWRfaWRzGAEgAygJIoIBChJQYW5lbEZpbGxHYXBBbnN3ZXISPQoGdmFsdWVzGAEgAygLMi0ucHVibGljX2FwaS52MS5QYW5lbEZpbGxHYXBBbnN3ZXIuVmFsdWVzRW50cnkaLQoLVmFsdWVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASIrChRQYW5lbFNvcnRPcmRlckFuc3dlchITCgtvcmRlcmVkX2lkcxgBIAMoCSKDAgoLUGFuZWxBbnN3ZXISEwoLcXVlc3Rpb25faWQYASABKAkSLAoDbWNxGAogASgLMh0ucHVibGljX2FwaS52MS5QYW5lbE1jcUFuc3dlckgAEjYKCHRvZG9saXN0GAsgASgLMiIucHVibGljX2FwaS52MS5QYW5lbFRvZG9saXN0QW5zd2VySAASNQoIZmlsbF9nYXAYDCABKAsyIS5wdWJsaWNfYXBpLnYxLlBhbmVsRmlsbEdhcEFuc3dlckgAEjkKCnNvcnRfb3JkZXIYDSABKAsyIy5wdWJsaWNfYXBpLnYxLlBhbmVsU29ydE9yZGVyQW5zd2VySABCBwoFdmFsdWUijQEKE1BhbmVsVGVzdFN1Ym1pc3Npb24SCgoCaWQYASABKAkSFQoNc2NvcmVfcGVyY2VudBgCIAEoBRIOCgZwYXNzZWQYAyABKAgSEwoLZHVyYXRpb25fbXMYBCABKAMSLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAilwEKE1BhbmVsUXVlc3Rpb25SZXN1bHQSEwoLcXVlc3Rpb25faWQYASABKAkSDwoHY29ycmVjdBgCIAEoCBIOCgZwb2ludHMYAyABKAUSNwoOY29ycmVjdF9hbnN3ZXIYBCABKAsyGi5wdWJsaWNfYXBpLnYxLlBhbmVsQW5zd2VySACIAQFCEQoPX2NvcnJlY3RfYW5zd2VyIpgBChpVc2VyUGFuZWxTdWJtaXRUZXN0UmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEg8KB3Rlc3RfaWQYAyABKAkSKwoHYW5zd2VycxgEIAMoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxBbnN3ZXISEwoLZHVyYXRpb25fbXMYBSABKAMiyQIKG1VzZXJQYW5lbFN1Ym1pdFRlc3RSZXNwb25zZRJECgdzdWNjZXNzGAEgASgLMjEucHVibGljX2FwaS52MS5Vc2VyUGFuZWxTdWJtaXRUZXN0UmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAaowEKBlJlc3VsdBI2CgpzdWJtaXNzaW9uGAEgASgLMiIucHVibGljX2FwaS52MS5QYW5lbFRlc3RTdWJtaXNzaW9uEjMKB3Jlc3VsdHMYAiADKAsyIi5wdWJsaWNfYXBpLnYxLlBhbmVsUXVlc3Rpb25SZXN1bHQSGgoNYXR0ZW1wdHNfbGVmdBgDIAEoBUgAiAEBQhAKDl9hdHRlbXB0c19sZWZ0QggKBnJlc3VsdCJfCiNVc2VyUGFuZWxMaXN0VGVzdFN1Ym1pc3Npb25zUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEg8KB3Rlc3RfaWQYAyABKAkiqwIKJFVzZXJQYW5lbExpc3RUZXN0U3VibWlzc2lvbnNSZXNwb25zZRJNCgdzdWNjZXNzGAEgASgLMjoucHVibGljX2FwaS52MS5Vc2VyUGFuZWxMaXN0VGVzdFN1Ym1pc3Npb25zUmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAadAoGUmVzdWx0EjcKC3N1Ym1pc3Npb25zGAEgAygLMiIucHVibGljX2FwaS52MS5QYW5lbFRlc3RTdWJtaXNzaW9uEhoKEmJlc3Rfc2NvcmVfcGVyY2VudBgCIAEoBRIVCg1hdHRlbXB0X2NvdW50GAMgASgFQggKBnJlc3VsdCJWChNQYW5lbFF1ZXN0aW9uQW5zd2VyEg8KB2NvbnRlbnQYASABKAkSLgoKY3JlYXRlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAizAEKE1BhbmVsTGVzc29uUXVlc3Rpb24SCgoCaWQYASABKAkSDwoHY29udGVudBgCIAEoCRITCgthdXRob3JfbmFtZRgDIAEoCRIPCgdpc19taW5lGAQgASgIEi4KCmNyZWF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjcKBmFuc3dlchgGIAEoCzIiLnB1YmxpY19hcGkudjEuUGFuZWxRdWVzdGlvbkFuc3dlckgAiAEBQgkKB19hbnN3ZXIiYQojVXNlclBhbmVsTGlzdExlc3NvblF1ZXN0aW9uc1JlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIRCglsZXNzb25faWQYAyABKAki9gEKJFVzZXJQYW5lbExpc3RMZXNzb25RdWVzdGlvbnNSZXNwb25zZRJNCgdzdWNjZXNzGAEgASgLMjoucHVibGljX2FwaS52MS5Vc2VyUGFuZWxMaXN0TGVzc29uUXVlc3Rpb25zUmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAaPwoGUmVzdWx0EjUKCXF1ZXN0aW9ucxgBIAMoCzIiLnB1YmxpY19hcGkudjEuUGFuZWxMZXNzb25RdWVzdGlvbkIICgZyZXN1bHQicAohVXNlclBhbmVsQXNrTGVzc29uUXVlc3Rpb25SZXF1ZXN0EhQKDGFjY2Vzc190b2tlbhgBIAEoCRIRCglhY2Nlc3NfaWQYAiABKAkSEQoJbGVzc29uX2lkGAMgASgJEg8KB2NvbnRlbnQYBCABKAkimwEKIlVzZXJQYW5lbEFza0xlc3NvblF1ZXN0aW9uUmVzcG9uc2USNQoHc3VjY2VzcxgBIAEoCzIiLnB1YmxpY19hcGkudjEuUGFuZWxMZXNzb25RdWVzdGlvbkgAEjQKB2ZhaWx1cmUYAiABKA4yIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlRmFpbHVyZUgAQggKBnJlc3VsdCJ4ChpVc2VyUGFuZWxSYXRlTGVzc29uUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEhEKCWxlc3Nvbl9pZBgDIAEoCRINCgVzY29yZRgEIAEoBRIPCgdjb21tZW50GAUgASgJIu4BChtVc2VyUGFuZWxSYXRlTGVzc29uUmVzcG9uc2USRAoHc3VjY2VzcxgBIAEoCzIxLnB1YmxpY19hcGkudjEuVXNlclBhbmVsUmF0ZUxlc3NvblJlc3BvbnNlLlJlc3VsdEgAEjQKB2ZhaWx1cmUYAiABKA4yIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlRmFpbHVyZUgAGkkKBlJlc3VsdBIRCglteV9yYXRpbmcYASABKAUSFgoOYXZlcmFnZV9yYXRpbmcYAiABKAISFAoMcmF0aW5nX2NvdW50GAMgASgFQggKBnJlc3VsdCr6AgoSUGFuZWxDb3Vyc2VGYWlsdXJlEiAKHFBBTkVMX0NPVVJTRV9GQUlMVVJFX1VOS05PV04QABIlCiFQQU5FTF9DT1VSU0VfRkFJTFVSRV9VTkFVVEhPUklaRUQQARIpCiVQQU5FTF9DT1VSU0VfRkFJTFVSRV9DT1VSU0VfTk9UX0ZPVU5EEAISJwojUEFORUxfQ09VUlNFX0ZBSUxVUkVfSVRFTV9OT1RfRk9VTkQQAxIkCiBQQU5FTF9DT1VSU0VfRkFJTFVSRV9JVEVNX0xPQ0tFRBAEEikKJVBBTkVMX0NPVVJTRV9GQUlMVVJFX05PX0FUVEVNUFRTX0xFRlQQBRIpCiVQQU5FTF9DT1VSU0VfRkFJTFVSRV9JTlZBTElEX0FSR1VNRU5UEAYSJQohUEFORUxfQ09VUlNFX0ZBSUxVUkVfUkFURV9MSU1JVEVEEAcSJAogUEFORUxfQ09VUlNFX0ZBSUxVUkVfVU5BVkFJTEFCTEUQCCptCg9QYW5lbENvdXJzZVR5cGUSHQoZUEFORUxfQ09VUlNFX1RZUEVfVU5LTk9XThAAEh4KGlBBTkVMX0NPVVJTRV9UWVBFX1NUQU5EQVJEEAESGwoXUEFORUxfQ09VUlNFX1RZUEVfVklERU8QAip9ChNQYW5lbENvdXJzZUl0ZW1LaW5kEiIKHlBBTkVMX0NPVVJTRV9JVEVNX0tJTkRfVU5LTk9XThAAEiEKHVBBTkVMX0NPVVJTRV9JVEVNX0tJTkRfTEVTU09OEAESHwobUEFORUxfQ09VUlNFX0lURU1fS0lORF9URVNUEAIy+QcKFlVzZXJQYW5lbENvdXJzZVNlcnZpY2USYAoJR2V0Q291cnNlEigucHVibGljX2FwaS52MS5Vc2VyUGFuZWxHZXRDb3Vyc2VSZXF1ZXN0GikucHVibGljX2FwaS52MS5Vc2VyUGFuZWxHZXRDb3Vyc2VSZXNwb25zZRJgCglHZXRMZXNzb24SKC5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEdldExlc3NvblJlcXVlc3QaKS5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEdldExlc3NvblJlc3BvbnNlEnsKElNhdmVMZXNzb25Qcm9ncmVzcxIxLnB1YmxpY19hcGkudjEuVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVxdWVzdBoyLnB1YmxpY19hcGkudjEuVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVzcG9uc2USWgoHR2V0VGVzdBImLnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0VGVzdFJlcXVlc3QaJy5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEdldFRlc3RSZXNwb25zZRJjCgpTdWJtaXRUZXN0EikucHVibGljX2FwaS52MS5Vc2VyUGFuZWxTdWJtaXRUZXN0UmVxdWVzdBoqLnB1YmxpY19hcGkudjEuVXNlclBhbmVsU3VibWl0VGVzdFJlc3BvbnNlEn4KE0xpc3RUZXN0U3VibWlzc2lvbnMSMi5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RUZXN0U3VibWlzc2lvbnNSZXF1ZXN0GjMucHVibGljX2FwaS52MS5Vc2VyUGFuZWxMaXN0VGVzdFN1Ym1pc3Npb25zUmVzcG9uc2USfgoTTGlzdExlc3NvblF1ZXN0aW9ucxIyLnB1YmxpY19hcGkudjEuVXNlclBhbmVsTGlzdExlc3NvblF1ZXN0aW9uc1JlcXVlc3QaMy5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RMZXNzb25RdWVzdGlvbnNSZXNwb25zZRJ4ChFBc2tMZXNzb25RdWVzdGlvbhIwLnB1YmxpY19hcGkudjEuVXNlclBhbmVsQXNrTGVzc29uUXVlc3Rpb25SZXF1ZXN0GjEucHVibGljX2FwaS52MS5Vc2VyUGFuZWxBc2tMZXNzb25RdWVzdGlvblJlc3BvbnNlEmMKClJhdGVMZXNzb24SKS5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbFJhdGVMZXNzb25SZXF1ZXN0GioucHVibGljX2FwaS52MS5Vc2VyUGFuZWxSYXRlTGVzc29uUmVzcG9uc2ViBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("CiFwdWJsaWMvdjEvdXNlcl9wYW5lbF9jb3Vyc2UucHJvdG8SDXB1YmxpY19hcGkudjEiRAoPUGFuZWxMb2NrUmVhc29uEhYKDmdhdGluZ190ZXN0X2lkGAEgASgJEhkKEWdhdGluZ190ZXN0X3RpdGxlGAIgASgJIrQCCg9QYW5lbENvdXJzZUl0ZW0SCgoCaWQYASABKAkSMAoEa2luZBgCIAEoDjIiLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VJdGVtS2luZBINCgV0aXRsZRgDIAEoCRIPCgdpc19mcmVlGAQgASgIEg4KBmxvY2tlZBgFIAEoCBI4Cgtsb2NrX3JlYXNvbhgGIAEoCzIeLnB1YmxpY19hcGkudjEuUGFuZWxMb2NrUmVhc29uSACIAQESEQoJY29tcGxldGVkGAcgASgIEhgKEGR1cmF0aW9uX3NlY29uZHMYCCABKAUSGgoNdGh1bWJuYWlsX3VybBgJIAEoCUgBiAEBEg4KBmdhdGluZxgKIAEoCEIOCgxfbG9ja19yZWFzb25CEAoOX3RodW1ibmFpbF91cmwicwoSUGFuZWxDb3Vyc2VTZWN0aW9uEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEi0KBWl0ZW1zGAQgAygLMh4ucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUl0ZW0i3wIKC1BhbmVsQ291cnNlEgoKAmlkGAEgASgJEiwKBHR5cGUYAiABKA4yHi5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlVHlwZRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIWCgljb3Zlcl91cmwYBSABKAlIAIgBARIVCg10b3RhbF9sZXNzb25zGAYgASgFEhkKEWNvbXBsZXRlZF9sZXNzb25zGAcgASgFEhgKEHByb2dyZXNzX3BlcmNlbnQYCCABKAUSMwoIc2VjdGlvbnMYCSADKAsyIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlU2VjdGlvbhIzCgtmaW5hbF9pdGVtcxgKIAMoCzIeLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VJdGVtEhYKDnJlc3VtZV9pdGVtX2lkGAsgASgJQgwKCl9jb3Zlcl91cmwiRAoZVXNlclBhbmVsR2V0Q291cnNlUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJIosBChpVc2VyUGFuZWxHZXRDb3Vyc2VSZXNwb25zZRItCgdzdWNjZXNzGAEgASgLMhoucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUgAEjQKB2ZhaWx1cmUYAiABKA4yIS5wdWJsaWNfYXBpLnYxLlBhbmVsQ291cnNlRmFpbHVyZUgAQggKBnJlc3VsdCJ7CgpQYW5lbFZpZGVvEg8KB2hsc191cmwYASABKAkSFwoKcG9zdGVyX3VybBgCIAEoCUgAiAEBEhgKEGR1cmF0aW9uX3NlY29uZHMYAyABKAUSGgoScHJvZ3Jlc3NfdmlkZW9fcmVmGAQgASgJQg0KC19wb3N0ZXJfdXJsIkYKD1BhbmVsQXR0YWNobWVudBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBHNpemUYAyABKAMSCwoDdXJsGAQgASgJIkwKDFBhbmVsSXRlbVJlZhIKCgJpZBgBIAEoCRIwCgRraW5kGAIgASgOMiIucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUl0ZW1LaW5kItkBChBQYW5lbExlc3NvbkNoZWNrEg8KB3Rlc3RfaWQYASABKAkSDQoFdGl0bGUYAiABKAkSFgoOcXVlc3Rpb25fY291bnQYAyABKAUSFQoNYXR0ZW1wdF9jb3VudBgEIAEoBRIhChRsYXRlc3Rfc3VibWlzc2lvbl9pZBgFIAEoCUgAiAEBEiEKFGxhdGVzdF9zY29yZV9wZXJjZW50GAYgASgFSAGIAQFCFwoVX2xhdGVzdF9zdWJtaXNzaW9uX2lkQhcKFV9sYXRlc3Rfc2NvcmVfcGVyY2VudCL6BAoLUGFuZWxMZXNzb24SCgoCaWQYASABKAkSEgoKc2VjdGlvbl9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIUCgxjb250ZW50X2h0bWwYBSABKAkSLQoFdmlkZW8YBiABKAsyGS5wdWJsaWNfYXBpLnYxLlBhbmVsVmlkZW9IAIgBARIzCgthdHRhY2htZW50cxgHIAMoCzIeLnB1YmxpY19hcGkudjEuUGFuZWxBdHRhY2htZW50Ei4KBHByZXYYCCABKAsyGy5wdWJsaWNfYXBpLnYxLlBhbmVsSXRlbVJlZkgBiAEBEi4KBG5leHQYCSABKAsyGy5wdWJsaWNfYXBpLnYxLlBhbmVsSXRlbVJlZkgCiAEBEhEKCWNvbXBsZXRlZBgKIAEoCBIYChBwb3NpdGlvbl9zZWNvbmRzGAsgASgFEhEKCW15X3JhdGluZxgMIAEoBRIWCg5hdmVyYWdlX3JhdGluZxgNIAEoAhIUCgxyYXRpbmdfY291bnQYDiABKAUSNwoOdXJsc19leHBpcmVfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAOIAQESMwoFY2hlY2sYECABKAsyHy5wdWJsaWNfYXBpLnYxLlBhbmVsTGVzc29uQ2hlY2tIBIgBARIgChN3YXRjaGVkX3BlcmNlbnRfYnBzGBEgASgNSAWIAQFCCAoGX3ZpZGVvQgcKBV9wcmV2QgcKBV9uZXh0QhEKD191cmxzX2V4cGlyZV9hdEIICgZfY2hlY2tCFgoUX3dhdGNoZWRfcGVyY2VudF9icHMiVwoZVXNlclBhbmVsR2V0TGVzc29uUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEhEKCWxlc3Nvbl9pZBgDIAEoCSKLAQoaVXNlclBhbmVsR2V0TGVzc29uUmVzcG9uc2USLQoHc3VjY2VzcxgBIAEoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxMZXNzb25IABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIAEIICgZyZXN1bHQi3QEKIlVzZXJQYW5lbFNhdmVMZXNzb25Qcm9ncmVzc1JlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIRCglsZXNzb25faWQYAyABKAkSEQoJY29tcGxldGVkGAQgASgIEhgKEHBvc2l0aW9uX3NlY29uZHMYBSABKAUSGAoQZHVyYXRpb25fc2Vjb25kcxgGIAEoBRIaChJwcm9ncmVzc192aWRlb19yZWYYByABKAkSGAoQcGxheWVkX3Jhbmdlc19tcxgIIAMoDSLwAgojVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVzcG9uc2USTAoHc3VjY2VzcxgBIAEoCzI5LnB1YmxpY19hcGkudjEuVXNlclBhbmVsU2F2ZUxlc3NvblByb2dyZXNzUmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAaugEKBlJlc3VsdBIRCgljb21wbGV0ZWQYASABKAgSGQoRY29tcGxldGVkX2xlc3NvbnMYAiABKAUSGAoQcHJvZ3Jlc3NfcGVyY2VudBgDIAEoBRIgChN3YXRjaGVkX3BlcmNlbnRfYnBzGAQgASgNSACIAQESGwoOd2F0Y2hfYWNjZXB0ZWQYBSABKAhIAYgBAUIWChRfd2F0Y2hlZF9wZXJjZW50X2Jwc0IRCg9fd2F0Y2hfYWNjZXB0ZWRCCAoGcmVzdWx0IigKC1BhbmVsQ2hvaWNlEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJIk8KDlBhbmVsTWNxQ29uZmlnEisKB2Nob2ljZXMYASADKAsyGi5wdWJsaWNfYXBpLnYxLlBhbmVsQ2hvaWNlEhAKCG11bHRpcGxlGAIgASgIIoIBChNQYW5lbFRvZG9saXN0Q29uZmlnEjYKBXN0ZXBzGAEgAygLMicucHVibGljX2FwaS52MS5QYW5lbFRvZG9saXN0Q29uZmlnLlN0ZXAaMwoEU3RlcBIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIQCghyZXF1aXJlZBgDIAEoCCI2ChJQYW5lbEZpbGxHYXBDb25maWcSEAoIdGVtcGxhdGUYASABKAkSDgoGYmxhbmtzGAIgAygJIkEKFFBhbmVsU29ydE9yZGVyQ29uZmlnEikKBWl0ZW1zGAEgAygLMhoucHVibGljX2FwaS52MS5QYW5lbENob2ljZSKhAgoRUGFuZWxUZXN0UXVlc3Rpb24SCgoCaWQYASABKAkSDgoGcHJvbXB0GAIgASgJEg4KBnBvaW50cxgDIAEoBRIsCgNtY3EYCiABKAsyHS5wdWJsaWNfYXBpLnYxLlBhbmVsTWNxQ29uZmlnSAASNgoIdG9kb2xpc3QYCyABKAsyIi5wdWJsaWNfYXBpLnYxLlBhbmVsVG9kb2xpc3RDb25maWdIABI1CghmaWxsX2dhcBgMIAEoCzIhLnB1YmxpY19hcGkudjEuUGFuZWxGaWxsR2FwQ29uZmlnSAASOQoKc29ydF9vcmRlchgNIAEoCzIjLnB1YmxpY19hcGkudjEuUGFuZWxTb3J0T3JkZXJDb25maWdIAEIICgZjb25maWciqwIKCVBhbmVsVGVzdBIKCgJpZBgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIOCgZnYXRpbmcYBCABKAgSHgoWcGFzc190aHJlc2hvbGRfcGVyY2VudBgFIAEoBRIYChBhdHRlbXB0c19hbGxvd2VkGAYgASgFEhoKDWF0dGVtcHRzX2xlZnQYByABKAVIAIgBARIVCg1hdHRlbXB0X2NvdW50GAggASgFEhoKEmJlc3Rfc2NvcmVfcGVyY2VudBgJIAEoBRIOCgZwYXNzZWQYCiABKAgSMwoJcXVlc3Rpb25zGAsgAygLMiAucHVibGljX2FwaS52MS5QYW5lbFRlc3RRdWVzdGlvbkIQCg5fYXR0ZW1wdHNfbGVmdCJTChdVc2VyUGFuZWxHZXRUZXN0UmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEg8KB3Rlc3RfaWQYAyABKAkihwEKGFVzZXJQYW5lbEdldFRlc3RSZXNwb25zZRIrCgdzdWNjZXNzGAEgASgLMhgucHVibGljX2FwaS52MS5QYW5lbFRlc3RIABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIAEIICgZyZXN1bHQiJgoOUGFuZWxNY3FBbnN3ZXISFAoMc2VsZWN0ZWRfaWRzGAEgAygJIioKE1BhbmVsVG9kb2xpc3RBbnN3ZXISEwoLY2hlY2tlZF9pZHMYASADKAkiggEKElBhbmVsRmlsbEdhcEFuc3dlchI9CgZ2YWx1ZXMYASADKAsyLS5wdWJsaWNfYXBpLnYxLlBhbmVsRmlsbEdhcEFuc3dlci5WYWx1ZXNFbnRyeRotCgtWYWx1ZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIisKFFBhbmVsU29ydE9yZGVyQW5zd2VyEhMKC29yZGVyZWRfaWRzGAEgAygJIoMCCgtQYW5lbEFuc3dlchITCgtxdWVzdGlvbl9pZBgBIAEoCRIsCgNtY3EYCiABKAsyHS5wdWJsaWNfYXBpLnYxLlBhbmVsTWNxQW5zd2VySAASNgoIdG9kb2xpc3QYCyABKAsyIi5wdWJsaWNfYXBpLnYxLlBhbmVsVG9kb2xpc3RBbnN3ZXJIABI1CghmaWxsX2dhcBgMIAEoCzIhLnB1YmxpY19hcGkudjEuUGFuZWxGaWxsR2FwQW5zd2VySAASOQoKc29ydF9vcmRlchgNIAEoCzIjLnB1YmxpY19hcGkudjEuUGFuZWxTb3J0T3JkZXJBbnN3ZXJIAEIHCgV2YWx1ZSKNAQoTUGFuZWxUZXN0U3VibWlzc2lvbhIKCgJpZBgBIAEoCRIVCg1zY29yZV9wZXJjZW50GAIgASgFEg4KBnBhc3NlZBgDIAEoCBITCgtkdXJhdGlvbl9tcxgEIAEoAxIuCgpjcmVhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKsAQoTUGFuZWxRdWVzdGlvblJlc3VsdBITCgtxdWVzdGlvbl9pZBgBIAEoCRIPCgdjb3JyZWN0GAIgASgIEg4KBnBvaW50cxgDIAEoBRI3Cg5jb3JyZWN0X2Fuc3dlchgEIAEoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxBbnN3ZXJIAIgBARITCgtleHBsYW5hdGlvbhgFIAEoCUIRCg9fY29ycmVjdF9hbnN3ZXIimAEKGlVzZXJQYW5lbFN1Ym1pdFRlc3RSZXF1ZXN0EhQKDGFjY2Vzc190b2tlbhgBIAEoCRIRCglhY2Nlc3NfaWQYAiABKAkSDwoHdGVzdF9pZBgDIAEoCRIrCgdhbnN3ZXJzGAQgAygLMhoucHVibGljX2FwaS52MS5QYW5lbEFuc3dlchITCgtkdXJhdGlvbl9tcxgFIAEoAyLJAgobVXNlclBhbmVsU3VibWl0VGVzdFJlc3BvbnNlEkQKB3N1Y2Nlc3MYASABKAsyMS5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbFN1Ym1pdFRlc3RSZXNwb25zZS5SZXN1bHRIABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIABqjAQoGUmVzdWx0EjYKCnN1Ym1pc3Npb24YASABKAsyIi5wdWJsaWNfYXBpLnYxLlBhbmVsVGVzdFN1Ym1pc3Npb24SMwoHcmVzdWx0cxgCIAMoCzIiLnB1YmxpY19hcGkudjEuUGFuZWxRdWVzdGlvblJlc3VsdBIaCg1hdHRlbXB0c19sZWZ0GAMgASgFSACIAQFCEAoOX2F0dGVtcHRzX2xlZnRCCAoGcmVzdWx0IokBCiFVc2VyUGFuZWxHZXRBbnN3ZXJGZWVkYmFja1JlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIPCgd0ZXN0X2lkGAMgASgJEioKBmFuc3dlchgEIAEoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxBbnN3ZXIilQIKIlVzZXJQYW5lbEdldEFuc3dlckZlZWRiYWNrUmVzcG9uc2USSwoHc3VjY2VzcxgBIAEoCzI4LnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0QW5zd2VyRmVlZGJhY2tSZXNwb25zZS5SZXN1bHRIABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIABpiCgZSZXN1bHQSDwoHY29ycmVjdBgBIAEoCBITCgtleHBsYW5hdGlvbhgCIAEoCRIyCg5jb3JyZWN0X2Fuc3dlchgDIAEoCzIaLnB1YmxpY19hcGkudjEuUGFuZWxBbnN3ZXJCCAoGcmVzdWx0Il8KI1VzZXJQYW5lbExpc3RUZXN0U3VibWlzc2lvbnNSZXF1ZXN0EhQKDGFjY2Vzc190b2tlbhgBIAEoCRIRCglhY2Nlc3NfaWQYAiABKAkSDwoHdGVzdF9pZBgDIAEoCSKrAgokVXNlclBhbmVsTGlzdFRlc3RTdWJtaXNzaW9uc1Jlc3BvbnNlEk0KB3N1Y2Nlc3MYASABKAsyOi5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RUZXN0U3VibWlzc2lvbnNSZXNwb25zZS5SZXN1bHRIABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIABp0CgZSZXN1bHQSNwoLc3VibWlzc2lvbnMYASADKAsyIi5wdWJsaWNfYXBpLnYxLlBhbmVsVGVzdFN1Ym1pc3Npb24SGgoSYmVzdF9zY29yZV9wZXJjZW50GAIgASgFEhUKDWF0dGVtcHRfY291bnQYAyABKAVCCAoGcmVzdWx0IlYKE1BhbmVsUXVlc3Rpb25BbnN3ZXISDwoHY29udGVudBgBIAEoCRIuCgpjcmVhdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLMAQoTUGFuZWxMZXNzb25RdWVzdGlvbhIKCgJpZBgBIAEoCRIPCgdjb250ZW50GAIgASgJEhMKC2F1dGhvcl9uYW1lGAMgASgJEg8KB2lzX21pbmUYBCABKAgSLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNwoGYW5zd2VyGAYgASgLMiIucHVibGljX2FwaS52MS5QYW5lbFF1ZXN0aW9uQW5zd2VySACIAQFCCQoHX2Fuc3dlciJhCiNVc2VyUGFuZWxMaXN0TGVzc29uUXVlc3Rpb25zUmVxdWVzdBIUCgxhY2Nlc3NfdG9rZW4YASABKAkSEQoJYWNjZXNzX2lkGAIgASgJEhEKCWxlc3Nvbl9pZBgDIAEoCSL2AQokVXNlclBhbmVsTGlzdExlc3NvblF1ZXN0aW9uc1Jlc3BvbnNlEk0KB3N1Y2Nlc3MYASABKAsyOi5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RMZXNzb25RdWVzdGlvbnNSZXNwb25zZS5SZXN1bHRIABI0CgdmYWlsdXJlGAIgASgOMiEucHVibGljX2FwaS52MS5QYW5lbENvdXJzZUZhaWx1cmVIABo/CgZSZXN1bHQSNQoJcXVlc3Rpb25zGAEgAygLMiIucHVibGljX2FwaS52MS5QYW5lbExlc3NvblF1ZXN0aW9uQggKBnJlc3VsdCJwCiFVc2VyUGFuZWxBc2tMZXNzb25RdWVzdGlvblJlcXVlc3QSFAoMYWNjZXNzX3Rva2VuGAEgASgJEhEKCWFjY2Vzc19pZBgCIAEoCRIRCglsZXNzb25faWQYAyABKAkSDwoHY29udGVudBgEIAEoCSKbAQoiVXNlclBhbmVsQXNrTGVzc29uUXVlc3Rpb25SZXNwb25zZRI1CgdzdWNjZXNzGAEgASgLMiIucHVibGljX2FwaS52MS5QYW5lbExlc3NvblF1ZXN0aW9uSAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSABCCAoGcmVzdWx0IngKGlVzZXJQYW5lbFJhdGVMZXNzb25SZXF1ZXN0EhQKDGFjY2Vzc190b2tlbhgBIAEoCRIRCglhY2Nlc3NfaWQYAiABKAkSEQoJbGVzc29uX2lkGAMgASgJEg0KBXNjb3JlGAQgASgFEg8KB2NvbW1lbnQYBSABKAki7gEKG1VzZXJQYW5lbFJhdGVMZXNzb25SZXNwb25zZRJECgdzdWNjZXNzGAEgASgLMjEucHVibGljX2FwaS52MS5Vc2VyUGFuZWxSYXRlTGVzc29uUmVzcG9uc2UuUmVzdWx0SAASNAoHZmFpbHVyZRgCIAEoDjIhLnB1YmxpY19hcGkudjEuUGFuZWxDb3Vyc2VGYWlsdXJlSAAaSQoGUmVzdWx0EhEKCW15X3JhdGluZxgBIAEoBRIWCg5hdmVyYWdlX3JhdGluZxgCIAEoAhIUCgxyYXRpbmdfY291bnQYAyABKAVCCAoGcmVzdWx0KvoCChJQYW5lbENvdXJzZUZhaWx1cmUSIAocUEFORUxfQ09VUlNFX0ZBSUxVUkVfVU5LTk9XThAAEiUKIVBBTkVMX0NPVVJTRV9GQUlMVVJFX1VOQVVUSE9SSVpFRBABEikKJVBBTkVMX0NPVVJTRV9GQUlMVVJFX0NPVVJTRV9OT1RfRk9VTkQQAhInCiNQQU5FTF9DT1VSU0VfRkFJTFVSRV9JVEVNX05PVF9GT1VORBADEiQKIFBBTkVMX0NPVVJTRV9GQUlMVVJFX0lURU1fTE9DS0VEEAQSKQolUEFORUxfQ09VUlNFX0ZBSUxVUkVfTk9fQVRURU1QVFNfTEVGVBAFEikKJVBBTkVMX0NPVVJTRV9GQUlMVVJFX0lOVkFMSURfQVJHVU1FTlQQBhIlCiFQQU5FTF9DT1VSU0VfRkFJTFVSRV9SQVRFX0xJTUlURUQQBxIkCiBQQU5FTF9DT1VSU0VfRkFJTFVSRV9VTkFWQUlMQUJMRRAIKm0KD1BhbmVsQ291cnNlVHlwZRIdChlQQU5FTF9DT1VSU0VfVFlQRV9VTktOT1dOEAASHgoaUEFORUxfQ09VUlNFX1RZUEVfU1RBTkRBUkQQARIbChdQQU5FTF9DT1VSU0VfVFlQRV9WSURFTxACKn0KE1BhbmVsQ291cnNlSXRlbUtpbmQSIgoeUEFORUxfQ09VUlNFX0lURU1fS0lORF9VTktOT1dOEAASIQodUEFORUxfQ09VUlNFX0lURU1fS0lORF9MRVNTT04QARIfChtQQU5FTF9DT1VSU0VfSVRFTV9LSU5EX1RFU1QQAjLzCAoWVXNlclBhbmVsQ291cnNlU2VydmljZRJgCglHZXRDb3Vyc2USKC5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEdldENvdXJzZVJlcXVlc3QaKS5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEdldENvdXJzZVJlc3BvbnNlEmAKCUdldExlc3NvbhIoLnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0TGVzc29uUmVxdWVzdBopLnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0TGVzc29uUmVzcG9uc2USewoSU2F2ZUxlc3NvblByb2dyZXNzEjEucHVibGljX2FwaS52MS5Vc2VyUGFuZWxTYXZlTGVzc29uUHJvZ3Jlc3NSZXF1ZXN0GjIucHVibGljX2FwaS52MS5Vc2VyUGFuZWxTYXZlTGVzc29uUHJvZ3Jlc3NSZXNwb25zZRJaCgdHZXRUZXN0EiYucHVibGljX2FwaS52MS5Vc2VyUGFuZWxHZXRUZXN0UmVxdWVzdBonLnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0VGVzdFJlc3BvbnNlEmMKClN1Ym1pdFRlc3QSKS5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbFN1Ym1pdFRlc3RSZXF1ZXN0GioucHVibGljX2FwaS52MS5Vc2VyUGFuZWxTdWJtaXRUZXN0UmVzcG9uc2USfgoTTGlzdFRlc3RTdWJtaXNzaW9ucxIyLnB1YmxpY19hcGkudjEuVXNlclBhbmVsTGlzdFRlc3RTdWJtaXNzaW9uc1JlcXVlc3QaMy5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RUZXN0U3VibWlzc2lvbnNSZXNwb25zZRJ4ChFHZXRBbnN3ZXJGZWVkYmFjaxIwLnB1YmxpY19hcGkudjEuVXNlclBhbmVsR2V0QW5zd2VyRmVlZGJhY2tSZXF1ZXN0GjEucHVibGljX2FwaS52MS5Vc2VyUGFuZWxHZXRBbnN3ZXJGZWVkYmFja1Jlc3BvbnNlEn4KE0xpc3RMZXNzb25RdWVzdGlvbnMSMi5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbExpc3RMZXNzb25RdWVzdGlvbnNSZXF1ZXN0GjMucHVibGljX2FwaS52MS5Vc2VyUGFuZWxMaXN0TGVzc29uUXVlc3Rpb25zUmVzcG9uc2USeAoRQXNrTGVzc29uUXVlc3Rpb24SMC5wdWJsaWNfYXBpLnYxLlVzZXJQYW5lbEFza0xlc3NvblF1ZXN0aW9uUmVxdWVzdBoxLnB1YmxpY19hcGkudjEuVXNlclBhbmVsQXNrTGVzc29uUXVlc3Rpb25SZXNwb25zZRJjCgpSYXRlTGVzc29uEikucHVibGljX2FwaS52MS5Vc2VyUGFuZWxSYXRlTGVzc29uUmVxdWVzdBoqLnB1YmxpY19hcGkudjEuVXNlclBhbmVsUmF0ZUxlc3NvblJlc3BvbnNlYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * Why an item is locked.
@@ -306,6 +306,14 @@ export type PanelVideo = Message<"public_api.v1.PanelVideo"> & {
    * @generated from field: int32 duration_seconds = 3;
    */
   durationSeconds: number;
+
+  /**
+   * Stable opaque reference to this video for SaveLessonProgress. Empty when
+   * the server has no duration for measuring coverage.
+   *
+   * @generated from field: string progress_video_ref = 4;
+   */
+  progressVideoRef: string;
 };
 
 /**
@@ -374,6 +382,53 @@ export type PanelItemRef = Message<"public_api.v1.PanelItemRef"> & {
  */
 export const PanelItemRefSchema: GenMessage<PanelItemRef> = /*@__PURE__*/
   messageDesc(file_public_v1_user_panel_course, 8);
+
+/**
+ * The published check of a lesson (a short practice after the lesson). The questions are
+ * fetched with GetTest(test_id).
+ *
+ * @generated from message public_api.v1.PanelLessonCheck
+ */
+export type PanelLessonCheck = Message<"public_api.v1.PanelLessonCheck"> & {
+  /**
+   * @generated from field: string test_id = 1;
+   */
+  testId: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: int32 question_count = 3;
+   */
+  questionCount: number;
+
+  /**
+   * @generated from field: int32 attempt_count = 4;
+   */
+  attemptCount: number;
+
+  /**
+   * The latest attempt, not the best. Unset before the first attempt.
+   *
+   * @generated from field: optional string latest_submission_id = 5;
+   */
+  latestSubmissionId?: string;
+
+  /**
+   * @generated from field: optional int32 latest_score_percent = 6;
+   */
+  latestScorePercent?: number;
+};
+
+/**
+ * Describes the message public_api.v1.PanelLessonCheck.
+ * Use `create(PanelLessonCheckSchema)` to create a new message.
+ */
+export const PanelLessonCheckSchema: GenMessage<PanelLessonCheck> = /*@__PURE__*/
+  messageDesc(file_public_v1_user_panel_course, 9);
 
 /**
  * @generated from message public_api.v1.PanelLesson
@@ -468,6 +523,20 @@ export type PanelLesson = Message<"public_api.v1.PanelLesson"> & {
    * @generated from field: optional google.protobuf.Timestamp urls_expire_at = 15;
    */
   urlsExpireAt?: Timestamp;
+
+  /**
+   * Unset when the lesson has no published check.
+   *
+   * @generated from field: optional public_api.v1.PanelLessonCheck check = 16;
+   */
+  check?: PanelLessonCheck;
+
+  /**
+   * Unique watched coverage of the current video, 0 to 10000 (100%).
+   *
+   * @generated from field: optional uint32 watched_percent_bps = 17;
+   */
+  watchedPercentBps?: number;
 };
 
 /**
@@ -475,7 +544,7 @@ export type PanelLesson = Message<"public_api.v1.PanelLesson"> & {
  * Use `create(PanelLessonSchema)` to create a new message.
  */
 export const PanelLessonSchema: GenMessage<PanelLesson> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 9);
+  messageDesc(file_public_v1_user_panel_course, 10);
 
 /**
  * @generated from message public_api.v1.UserPanelGetLessonRequest
@@ -502,7 +571,7 @@ export type UserPanelGetLessonRequest = Message<"public_api.v1.UserPanelGetLesso
  * Use `create(UserPanelGetLessonRequestSchema)` to create a new message.
  */
 export const UserPanelGetLessonRequestSchema: GenMessage<UserPanelGetLessonRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 10);
+  messageDesc(file_public_v1_user_panel_course, 11);
 
 /**
  * @generated from message public_api.v1.UserPanelGetLessonResponse
@@ -531,7 +600,7 @@ export type UserPanelGetLessonResponse = Message<"public_api.v1.UserPanelGetLess
  * Use `create(UserPanelGetLessonResponseSchema)` to create a new message.
  */
 export const UserPanelGetLessonResponseSchema: GenMessage<UserPanelGetLessonResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 11);
+  messageDesc(file_public_v1_user_panel_course, 12);
 
 /**
  * @generated from message public_api.v1.UserPanelSaveLessonProgressRequest
@@ -567,11 +636,25 @@ export type UserPanelSaveLessonProgressRequest = Message<"public_api.v1.UserPane
   positionSeconds: number;
 
   /**
-   * Length of the video in seconds, so the server can compute the percentage.
+   * Legacy playback duration in seconds for resume and completion.
    *
    * @generated from field: int32 duration_seconds = 6;
    */
   durationSeconds: number;
+
+  /**
+   * Reference from PanelVideo, required when reporting played ranges.
+   *
+   * @generated from field: string progress_video_ref = 7;
+   */
+  progressVideoRef: string;
+
+  /**
+   * Flat start/end pairs in milliseconds from video.played, at most 96 pairs.
+   *
+   * @generated from field: repeated uint32 played_ranges_ms = 8;
+   */
+  playedRangesMs: number[];
 };
 
 /**
@@ -579,7 +662,7 @@ export type UserPanelSaveLessonProgressRequest = Message<"public_api.v1.UserPane
  * Use `create(UserPanelSaveLessonProgressRequestSchema)` to create a new message.
  */
 export const UserPanelSaveLessonProgressRequestSchema: GenMessage<UserPanelSaveLessonProgressRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 12);
+  messageDesc(file_public_v1_user_panel_course, 13);
 
 /**
  * @generated from message public_api.v1.UserPanelSaveLessonProgressResponse
@@ -608,7 +691,7 @@ export type UserPanelSaveLessonProgressResponse = Message<"public_api.v1.UserPan
  * Use `create(UserPanelSaveLessonProgressResponseSchema)` to create a new message.
  */
 export const UserPanelSaveLessonProgressResponseSchema: GenMessage<UserPanelSaveLessonProgressResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 13);
+  messageDesc(file_public_v1_user_panel_course, 14);
 
 /**
  * @generated from message public_api.v1.UserPanelSaveLessonProgressResponse.Result
@@ -630,6 +713,20 @@ export type UserPanelSaveLessonProgressResponse_Result = Message<"public_api.v1.
    * @generated from field: int32 progress_percent = 3;
    */
   progressPercent: number;
+
+  /**
+   * Unique watched coverage of the current video, 0 to 10000 (100%).
+   *
+   * @generated from field: optional uint32 watched_percent_bps = 4;
+   */
+  watchedPercentBps?: number;
+
+  /**
+   * Whether the submitted ranges were accepted. Unset when no ranges were sent.
+   *
+   * @generated from field: optional bool watch_accepted = 5;
+   */
+  watchAccepted?: boolean;
 };
 
 /**
@@ -637,7 +734,7 @@ export type UserPanelSaveLessonProgressResponse_Result = Message<"public_api.v1.
  * Use `create(UserPanelSaveLessonProgressResponse_ResultSchema)` to create a new message.
  */
 export const UserPanelSaveLessonProgressResponse_ResultSchema: GenMessage<UserPanelSaveLessonProgressResponse_Result> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 13, 0);
+  messageDesc(file_public_v1_user_panel_course, 14, 0);
 
 /**
  * @generated from message public_api.v1.PanelChoice
@@ -659,7 +756,7 @@ export type PanelChoice = Message<"public_api.v1.PanelChoice"> & {
  * Use `create(PanelChoiceSchema)` to create a new message.
  */
 export const PanelChoiceSchema: GenMessage<PanelChoice> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 14);
+  messageDesc(file_public_v1_user_panel_course, 15);
 
 /**
  * Multiple choice question.
@@ -686,7 +783,7 @@ export type PanelMcqConfig = Message<"public_api.v1.PanelMcqConfig"> & {
  * Use `create(PanelMcqConfigSchema)` to create a new message.
  */
 export const PanelMcqConfigSchema: GenMessage<PanelMcqConfig> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 15);
+  messageDesc(file_public_v1_user_panel_course, 16);
 
 /**
  * A checklist: all required steps have to be checked.
@@ -705,7 +802,7 @@ export type PanelTodolistConfig = Message<"public_api.v1.PanelTodolistConfig"> &
  * Use `create(PanelTodolistConfigSchema)` to create a new message.
  */
 export const PanelTodolistConfigSchema: GenMessage<PanelTodolistConfig> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 16);
+  messageDesc(file_public_v1_user_panel_course, 17);
 
 /**
  * @generated from message public_api.v1.PanelTodolistConfig.Step
@@ -732,7 +829,7 @@ export type PanelTodolistConfig_Step = Message<"public_api.v1.PanelTodolistConfi
  * Use `create(PanelTodolistConfig_StepSchema)` to create a new message.
  */
 export const PanelTodolistConfig_StepSchema: GenMessage<PanelTodolistConfig_Step> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 16, 0);
+  messageDesc(file_public_v1_user_panel_course, 17, 0);
 
 /**
  * Text with gaps.
@@ -758,7 +855,7 @@ export type PanelFillGapConfig = Message<"public_api.v1.PanelFillGapConfig"> & {
  * Use `create(PanelFillGapConfigSchema)` to create a new message.
  */
 export const PanelFillGapConfigSchema: GenMessage<PanelFillGapConfig> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 17);
+  messageDesc(file_public_v1_user_panel_course, 18);
 
 /**
  * Order the items. The server returns them already shuffled.
@@ -777,7 +874,7 @@ export type PanelSortOrderConfig = Message<"public_api.v1.PanelSortOrderConfig">
  * Use `create(PanelSortOrderConfigSchema)` to create a new message.
  */
 export const PanelSortOrderConfigSchema: GenMessage<PanelSortOrderConfig> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 18);
+  messageDesc(file_public_v1_user_panel_course, 19);
 
 /**
  * @generated from message public_api.v1.PanelTestQuestion
@@ -833,7 +930,7 @@ export type PanelTestQuestion = Message<"public_api.v1.PanelTestQuestion"> & {
  * Use `create(PanelTestQuestionSchema)` to create a new message.
  */
 export const PanelTestQuestionSchema: GenMessage<PanelTestQuestion> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 19);
+  messageDesc(file_public_v1_user_panel_course, 20);
 
 /**
  * @generated from message public_api.v1.PanelTest
@@ -910,7 +1007,7 @@ export type PanelTest = Message<"public_api.v1.PanelTest"> & {
  * Use `create(PanelTestSchema)` to create a new message.
  */
 export const PanelTestSchema: GenMessage<PanelTest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 20);
+  messageDesc(file_public_v1_user_panel_course, 21);
 
 /**
  * @generated from message public_api.v1.UserPanelGetTestRequest
@@ -937,7 +1034,7 @@ export type UserPanelGetTestRequest = Message<"public_api.v1.UserPanelGetTestReq
  * Use `create(UserPanelGetTestRequestSchema)` to create a new message.
  */
 export const UserPanelGetTestRequestSchema: GenMessage<UserPanelGetTestRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 21);
+  messageDesc(file_public_v1_user_panel_course, 22);
 
 /**
  * @generated from message public_api.v1.UserPanelGetTestResponse
@@ -966,7 +1063,7 @@ export type UserPanelGetTestResponse = Message<"public_api.v1.UserPanelGetTestRe
  * Use `create(UserPanelGetTestResponseSchema)` to create a new message.
  */
 export const UserPanelGetTestResponseSchema: GenMessage<UserPanelGetTestResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 22);
+  messageDesc(file_public_v1_user_panel_course, 23);
 
 /**
  * @generated from message public_api.v1.PanelMcqAnswer
@@ -983,7 +1080,7 @@ export type PanelMcqAnswer = Message<"public_api.v1.PanelMcqAnswer"> & {
  * Use `create(PanelMcqAnswerSchema)` to create a new message.
  */
 export const PanelMcqAnswerSchema: GenMessage<PanelMcqAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 23);
+  messageDesc(file_public_v1_user_panel_course, 24);
 
 /**
  * @generated from message public_api.v1.PanelTodolistAnswer
@@ -1000,7 +1097,7 @@ export type PanelTodolistAnswer = Message<"public_api.v1.PanelTodolistAnswer"> &
  * Use `create(PanelTodolistAnswerSchema)` to create a new message.
  */
 export const PanelTodolistAnswerSchema: GenMessage<PanelTodolistAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 24);
+  messageDesc(file_public_v1_user_panel_course, 25);
 
 /**
  * @generated from message public_api.v1.PanelFillGapAnswer
@@ -1019,7 +1116,7 @@ export type PanelFillGapAnswer = Message<"public_api.v1.PanelFillGapAnswer"> & {
  * Use `create(PanelFillGapAnswerSchema)` to create a new message.
  */
 export const PanelFillGapAnswerSchema: GenMessage<PanelFillGapAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 25);
+  messageDesc(file_public_v1_user_panel_course, 26);
 
 /**
  * @generated from message public_api.v1.PanelSortOrderAnswer
@@ -1036,7 +1133,7 @@ export type PanelSortOrderAnswer = Message<"public_api.v1.PanelSortOrderAnswer">
  * Use `create(PanelSortOrderAnswerSchema)` to create a new message.
  */
 export const PanelSortOrderAnswerSchema: GenMessage<PanelSortOrderAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 26);
+  messageDesc(file_public_v1_user_panel_course, 27);
 
 /**
  * An answer to one question. The variant has to match the question's config.
@@ -1084,7 +1181,7 @@ export type PanelAnswer = Message<"public_api.v1.PanelAnswer"> & {
  * Use `create(PanelAnswerSchema)` to create a new message.
  */
 export const PanelAnswerSchema: GenMessage<PanelAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 27);
+  messageDesc(file_public_v1_user_panel_course, 28);
 
 /**
  * @generated from message public_api.v1.PanelTestSubmission
@@ -1121,7 +1218,7 @@ export type PanelTestSubmission = Message<"public_api.v1.PanelTestSubmission"> &
  * Use `create(PanelTestSubmissionSchema)` to create a new message.
  */
 export const PanelTestSubmissionSchema: GenMessage<PanelTestSubmission> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 28);
+  messageDesc(file_public_v1_user_panel_course, 29);
 
 /**
  * @generated from message public_api.v1.PanelQuestionResult
@@ -1149,6 +1246,13 @@ export type PanelQuestionResult = Message<"public_api.v1.PanelQuestionResult"> &
    * @generated from field: optional public_api.v1.PanelAnswer correct_answer = 4;
    */
   correctAnswer?: PanelAnswer;
+
+  /**
+   * Why the answer is right. Set whenever the correct answer is revealed, empty otherwise.
+   *
+   * @generated from field: string explanation = 5;
+   */
+  explanation: string;
 };
 
 /**
@@ -1156,7 +1260,7 @@ export type PanelQuestionResult = Message<"public_api.v1.PanelQuestionResult"> &
  * Use `create(PanelQuestionResultSchema)` to create a new message.
  */
 export const PanelQuestionResultSchema: GenMessage<PanelQuestionResult> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 29);
+  messageDesc(file_public_v1_user_panel_course, 30);
 
 /**
  * @generated from message public_api.v1.UserPanelSubmitTestRequest
@@ -1197,7 +1301,7 @@ export type UserPanelSubmitTestRequest = Message<"public_api.v1.UserPanelSubmitT
  * Use `create(UserPanelSubmitTestRequestSchema)` to create a new message.
  */
 export const UserPanelSubmitTestRequestSchema: GenMessage<UserPanelSubmitTestRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 30);
+  messageDesc(file_public_v1_user_panel_course, 31);
 
 /**
  * @generated from message public_api.v1.UserPanelSubmitTestResponse
@@ -1226,7 +1330,7 @@ export type UserPanelSubmitTestResponse = Message<"public_api.v1.UserPanelSubmit
  * Use `create(UserPanelSubmitTestResponseSchema)` to create a new message.
  */
 export const UserPanelSubmitTestResponseSchema: GenMessage<UserPanelSubmitTestResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 31);
+  messageDesc(file_public_v1_user_panel_course, 32);
 
 /**
  * @generated from message public_api.v1.UserPanelSubmitTestResponse.Result
@@ -1255,7 +1359,97 @@ export type UserPanelSubmitTestResponse_Result = Message<"public_api.v1.UserPane
  * Use `create(UserPanelSubmitTestResponse_ResultSchema)` to create a new message.
  */
 export const UserPanelSubmitTestResponse_ResultSchema: GenMessage<UserPanelSubmitTestResponse_Result> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 31, 0);
+  messageDesc(file_public_v1_user_panel_course, 32, 0);
+
+/**
+ * @generated from message public_api.v1.UserPanelGetAnswerFeedbackRequest
+ */
+export type UserPanelGetAnswerFeedbackRequest = Message<"public_api.v1.UserPanelGetAnswerFeedbackRequest"> & {
+  /**
+   * @generated from field: string access_token = 1;
+   */
+  accessToken: string;
+
+  /**
+   * @generated from field: string access_id = 2;
+   */
+  accessId: string;
+
+  /**
+   * @generated from field: string test_id = 3;
+   */
+  testId: string;
+
+  /**
+   * The answer to grade; its question_id names the question of the check.
+   *
+   * @generated from field: public_api.v1.PanelAnswer answer = 4;
+   */
+  answer?: PanelAnswer;
+};
+
+/**
+ * Describes the message public_api.v1.UserPanelGetAnswerFeedbackRequest.
+ * Use `create(UserPanelGetAnswerFeedbackRequestSchema)` to create a new message.
+ */
+export const UserPanelGetAnswerFeedbackRequestSchema: GenMessage<UserPanelGetAnswerFeedbackRequest> = /*@__PURE__*/
+  messageDesc(file_public_v1_user_panel_course, 33);
+
+/**
+ * @generated from message public_api.v1.UserPanelGetAnswerFeedbackResponse
+ */
+export type UserPanelGetAnswerFeedbackResponse = Message<"public_api.v1.UserPanelGetAnswerFeedbackResponse"> & {
+  /**
+   * @generated from oneof public_api.v1.UserPanelGetAnswerFeedbackResponse.result
+   */
+  result: {
+    /**
+     * @generated from field: public_api.v1.UserPanelGetAnswerFeedbackResponse.Result success = 1;
+     */
+    value: UserPanelGetAnswerFeedbackResponse_Result;
+    case: "success";
+  } | {
+    /**
+     * @generated from field: public_api.v1.PanelCourseFailure failure = 2;
+     */
+    value: PanelCourseFailure;
+    case: "failure";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message public_api.v1.UserPanelGetAnswerFeedbackResponse.
+ * Use `create(UserPanelGetAnswerFeedbackResponseSchema)` to create a new message.
+ */
+export const UserPanelGetAnswerFeedbackResponseSchema: GenMessage<UserPanelGetAnswerFeedbackResponse> = /*@__PURE__*/
+  messageDesc(file_public_v1_user_panel_course, 34);
+
+/**
+ * @generated from message public_api.v1.UserPanelGetAnswerFeedbackResponse.Result
+ */
+export type UserPanelGetAnswerFeedbackResponse_Result = Message<"public_api.v1.UserPanelGetAnswerFeedbackResponse.Result"> & {
+  /**
+   * @generated from field: bool correct = 1;
+   */
+  correct: boolean;
+
+  /**
+   * @generated from field: string explanation = 2;
+   */
+  explanation: string;
+
+  /**
+   * @generated from field: public_api.v1.PanelAnswer correct_answer = 3;
+   */
+  correctAnswer?: PanelAnswer;
+};
+
+/**
+ * Describes the message public_api.v1.UserPanelGetAnswerFeedbackResponse.Result.
+ * Use `create(UserPanelGetAnswerFeedbackResponse_ResultSchema)` to create a new message.
+ */
+export const UserPanelGetAnswerFeedbackResponse_ResultSchema: GenMessage<UserPanelGetAnswerFeedbackResponse_Result> = /*@__PURE__*/
+  messageDesc(file_public_v1_user_panel_course, 34, 0);
 
 /**
  * @generated from message public_api.v1.UserPanelListTestSubmissionsRequest
@@ -1282,7 +1476,7 @@ export type UserPanelListTestSubmissionsRequest = Message<"public_api.v1.UserPan
  * Use `create(UserPanelListTestSubmissionsRequestSchema)` to create a new message.
  */
 export const UserPanelListTestSubmissionsRequestSchema: GenMessage<UserPanelListTestSubmissionsRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 32);
+  messageDesc(file_public_v1_user_panel_course, 35);
 
 /**
  * @generated from message public_api.v1.UserPanelListTestSubmissionsResponse
@@ -1311,7 +1505,7 @@ export type UserPanelListTestSubmissionsResponse = Message<"public_api.v1.UserPa
  * Use `create(UserPanelListTestSubmissionsResponseSchema)` to create a new message.
  */
 export const UserPanelListTestSubmissionsResponseSchema: GenMessage<UserPanelListTestSubmissionsResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 33);
+  messageDesc(file_public_v1_user_panel_course, 36);
 
 /**
  * @generated from message public_api.v1.UserPanelListTestSubmissionsResponse.Result
@@ -1340,7 +1534,7 @@ export type UserPanelListTestSubmissionsResponse_Result = Message<"public_api.v1
  * Use `create(UserPanelListTestSubmissionsResponse_ResultSchema)` to create a new message.
  */
 export const UserPanelListTestSubmissionsResponse_ResultSchema: GenMessage<UserPanelListTestSubmissionsResponse_Result> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 33, 0);
+  messageDesc(file_public_v1_user_panel_course, 36, 0);
 
 /**
  * @generated from message public_api.v1.PanelQuestionAnswer
@@ -1362,7 +1556,7 @@ export type PanelQuestionAnswer = Message<"public_api.v1.PanelQuestionAnswer"> &
  * Use `create(PanelQuestionAnswerSchema)` to create a new message.
  */
 export const PanelQuestionAnswerSchema: GenMessage<PanelQuestionAnswer> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 34);
+  messageDesc(file_public_v1_user_panel_course, 37);
 
 /**
  * @generated from message public_api.v1.PanelLessonQuestion
@@ -1408,7 +1602,7 @@ export type PanelLessonQuestion = Message<"public_api.v1.PanelLessonQuestion"> &
  * Use `create(PanelLessonQuestionSchema)` to create a new message.
  */
 export const PanelLessonQuestionSchema: GenMessage<PanelLessonQuestion> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 35);
+  messageDesc(file_public_v1_user_panel_course, 38);
 
 /**
  * @generated from message public_api.v1.UserPanelListLessonQuestionsRequest
@@ -1435,7 +1629,7 @@ export type UserPanelListLessonQuestionsRequest = Message<"public_api.v1.UserPan
  * Use `create(UserPanelListLessonQuestionsRequestSchema)` to create a new message.
  */
 export const UserPanelListLessonQuestionsRequestSchema: GenMessage<UserPanelListLessonQuestionsRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 36);
+  messageDesc(file_public_v1_user_panel_course, 39);
 
 /**
  * @generated from message public_api.v1.UserPanelListLessonQuestionsResponse
@@ -1464,7 +1658,7 @@ export type UserPanelListLessonQuestionsResponse = Message<"public_api.v1.UserPa
  * Use `create(UserPanelListLessonQuestionsResponseSchema)` to create a new message.
  */
 export const UserPanelListLessonQuestionsResponseSchema: GenMessage<UserPanelListLessonQuestionsResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 37);
+  messageDesc(file_public_v1_user_panel_course, 40);
 
 /**
  * @generated from message public_api.v1.UserPanelListLessonQuestionsResponse.Result
@@ -1483,7 +1677,7 @@ export type UserPanelListLessonQuestionsResponse_Result = Message<"public_api.v1
  * Use `create(UserPanelListLessonQuestionsResponse_ResultSchema)` to create a new message.
  */
 export const UserPanelListLessonQuestionsResponse_ResultSchema: GenMessage<UserPanelListLessonQuestionsResponse_Result> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 37, 0);
+  messageDesc(file_public_v1_user_panel_course, 40, 0);
 
 /**
  * @generated from message public_api.v1.UserPanelAskLessonQuestionRequest
@@ -1515,7 +1709,7 @@ export type UserPanelAskLessonQuestionRequest = Message<"public_api.v1.UserPanel
  * Use `create(UserPanelAskLessonQuestionRequestSchema)` to create a new message.
  */
 export const UserPanelAskLessonQuestionRequestSchema: GenMessage<UserPanelAskLessonQuestionRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 38);
+  messageDesc(file_public_v1_user_panel_course, 41);
 
 /**
  * @generated from message public_api.v1.UserPanelAskLessonQuestionResponse
@@ -1544,7 +1738,7 @@ export type UserPanelAskLessonQuestionResponse = Message<"public_api.v1.UserPane
  * Use `create(UserPanelAskLessonQuestionResponseSchema)` to create a new message.
  */
 export const UserPanelAskLessonQuestionResponseSchema: GenMessage<UserPanelAskLessonQuestionResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 39);
+  messageDesc(file_public_v1_user_panel_course, 42);
 
 /**
  * @generated from message public_api.v1.UserPanelRateLessonRequest
@@ -1583,7 +1777,7 @@ export type UserPanelRateLessonRequest = Message<"public_api.v1.UserPanelRateLes
  * Use `create(UserPanelRateLessonRequestSchema)` to create a new message.
  */
 export const UserPanelRateLessonRequestSchema: GenMessage<UserPanelRateLessonRequest> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 40);
+  messageDesc(file_public_v1_user_panel_course, 43);
 
 /**
  * @generated from message public_api.v1.UserPanelRateLessonResponse
@@ -1612,7 +1806,7 @@ export type UserPanelRateLessonResponse = Message<"public_api.v1.UserPanelRateLe
  * Use `create(UserPanelRateLessonResponseSchema)` to create a new message.
  */
 export const UserPanelRateLessonResponseSchema: GenMessage<UserPanelRateLessonResponse> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 41);
+  messageDesc(file_public_v1_user_panel_course, 44);
 
 /**
  * @generated from message public_api.v1.UserPanelRateLessonResponse.Result
@@ -1639,7 +1833,7 @@ export type UserPanelRateLessonResponse_Result = Message<"public_api.v1.UserPane
  * Use `create(UserPanelRateLessonResponse_ResultSchema)` to create a new message.
  */
 export const UserPanelRateLessonResponse_ResultSchema: GenMessage<UserPanelRateLessonResponse_Result> = /*@__PURE__*/
-  messageDesc(file_public_v1_user_panel_course, 41, 0);
+  messageDesc(file_public_v1_user_panel_course, 44, 0);
 
 /**
  * @generated from enum public_api.v1.PanelCourseFailure
@@ -1812,7 +2006,7 @@ export const UserPanelCourseService: GenService<{
     output: typeof UserPanelGetLessonResponseSchema;
   },
   /**
-   * Reports the playback position and/or completion of a lesson.
+   * Reports playback position, completion and/or watched ranges.
    *
    * @generated from rpc public_api.v1.UserPanelCourseService.SaveLessonProgress
    */
@@ -1846,6 +2040,17 @@ export const UserPanelCourseService: GenService<{
     methodKind: "unary";
     input: typeof UserPanelListTestSubmissionsRequestSchema;
     output: typeof UserPanelListTestSubmissionsResponseSchema;
+  },
+  /**
+   * The verdict on one answer of a lesson check. Stateless: nothing is stored; the attempt is
+   * stored once by SubmitTest. Refused (INVALID_ARGUMENT) for any other test.
+   *
+   * @generated from rpc public_api.v1.UserPanelCourseService.GetAnswerFeedback
+   */
+  getAnswerFeedback: {
+    methodKind: "unary";
+    input: typeof UserPanelGetAnswerFeedbackRequestSchema;
+    output: typeof UserPanelGetAnswerFeedbackResponseSchema;
   },
   /**
    * @generated from rpc public_api.v1.UserPanelCourseService.ListLessonQuestions
