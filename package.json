@@ -1,6 +1,6 @@
 {
   "name": "@bitsnap/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic, zero-React TypeScript SDK core for Bitsnap commerce, cart, catalog, express checkout, returns, contact, consent, and analytics.",
   "license": "MIT",
   "author": "Bitsnap",

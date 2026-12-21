@@ -2,6 +2,13 @@
 
 All notable changes to `@bitsnap/core` will be documented in this file.
 
+## 0.2.0
+
+### Minor Changes
+
+- Add neutral `BearerAuth` type (`string | ((ctx?: { forceRefresh?: boolean }) => string | Promise<string>)`), re-exported from `@bitsnap/core` and `@bitsnap/core/cart`.
+- Support server-side `auth?: BearerAuth` in `checkout.createCheckoutLink` (with `apiKey` kept as a `@deprecated` alias), automatic 1-time retry on HTTP `401` via `auth({ forceRefresh: true })`, case-insensitive `Authorization` header stripping without mutating caller headers, and a non-throwing browser guard returning `Err & { status: "error" }`.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -47,8 +47,8 @@ const session = await bitsnap.checkout.createCheckoutSession({
 
 | Subpath | Description |
 | --- | --- |
-| `@bitsnap/core` | `createBitsnap`, `BitsnapConfig`, `StorageAdapter`, transport factory, and core client |
-| `@bitsnap/core/cart` | Cart store (`createCartStore`), hand-written zero-zod validators, snapshot cache, checkout, order reconciliation, Apple Pay & Google Pay helpers |
+| `@bitsnap/core` | `createBitsnap`, `BitsnapConfig`, `BearerAuth`, `StorageAdapter`, transport factory, and core client |
+| `@bitsnap/core/cart` | Cart store (`createCartStore`), hand-written zero-zod validators, snapshot cache, checkout (`BearerAuth`), order reconciliation, Apple Pay & Google Pay helpers |
 | `@bitsnap/core/catalog` | Product list & category fetchers, per-instance hydration with in-flight deduplication, price formatting, shop testimonials & Google reviews |
 | `@bitsnap/core/express` | Express checkout client, cart session, InPost Pay widget helpers, Revolut Pay SDK loader, delivery quotes |
 | `@bitsnap/core/returns` | Returns RPC client (`createReturnsClient`), pure state machine, session storage, idempotency & selection helpers |
@@ -56,6 +56,39 @@ const session = await bitsnap.checkout.createCheckoutSession({
 | `@bitsnap/core/consent` | Cookie consent controller, cookie helpers, Google Consent Mode v2, localized texts |
 | `@bitsnap/core/analytics` | Privacy-first event tracker, wire contract, visitor cookie helpers, automatic SPA page views |
 | `@bitsnap/core/models` | Public TypeScript models & generated public protobuf definitions (`public.v1`, `common.v1`) |
+
+## Authentication: Storefront vs Server-Side `createCheckoutLink`
+
+`@bitsnap/core` is a **zero-secret, browser- and SSR-neutral** storefront SDK:
+
+- **In the browser (storefront):** pass only your public `projectId`. Cart, catalog, express checkout, returns, contact, consent, analytics, and standard checkout (`createCheckoutSession` / unauthenticated `createCheckoutLink`) require **no API key and no OAuth secret**.
+- **On the server (authenticated `createCheckoutLink`):** when creating checkout links with server-only overrides (such as custom prices or `ipAddress`), pass `auth?: BearerAuth` using an OAuth 2.1 access token (`bsat_…`) or token provider from [`bitsnap-js/oauth`](https://github.com/emmems/bitsnap-js):
+
+```ts
+import { createBitsnap, type BearerAuth } from "@bitsnap/core";
+import { createClientCredentialsProvider } from "bitsnap-js/oauth";
+
+// Server-side only — never bundle clientSecret or API keys into browser code
+const oauth = createClientCredentialsProvider({
+  clientId: process.env.BITSNAP_CLIENT_ID!,
+  clientSecret: process.env.BITSNAP_CLIENT_SECRET!,
+  scopes: ["checkout:create"],
+});
+
+const auth: BearerAuth = oauth.getAccessToken;
+const bitsnap = createBitsnap({ projectId: process.env.BITSNAP_PROJECT_ID! });
+
+const result = await bitsnap.checkout.createCheckoutLink({
+  items: [{ id: "prod_123", quantity: 1 }],
+  auth,
+});
+
+if (result.status === "ok") {
+  console.log(result.redirectURL);
+}
+```
+
+When `auth` is a function, `createCheckoutLink` automatically retries once on HTTP `401` by calling `auth({ forceRefresh: true })`. Passing credentials (`auth` or the deprecated `apiKey` alias) in a browser runtime is blocked and returns `{ status: "error", ERR: true, ... }` without throwing. For full server-to-server `/api/v1` and OAuth M2M operations, use [`bitsnap-js`](https://github.com/emmems/bitsnap-js).
 
 ## SSR Safety & Custom `StorageAdapter`
 

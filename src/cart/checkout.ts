@@ -4,7 +4,7 @@ import { prefixStorageKey, type ResolvedBitsnapConfig } from "../config";
 import { PublicApiService } from "../models/proto/public/v1/public_api_pb";
 import type { LinkRequest } from "../models/types";
 import { buyErrorFromResponse } from "./buy-error";
-import type { Err } from "./err";
+import { Err } from "./err";
 import {
   fetchPaymentMethodChoice,
   type PaymentMethodChoice,
@@ -19,6 +19,15 @@ import {
   type PendingOrderOutcome,
 } from "./reconciliation";
 import type { CartStore } from "./store";
+
+/**
+ * Server-side Bearer token or async token provider (for example,
+ * `provider.getAccessToken` from `bitsnap-js/oauth`).
+ * Never pass credentials in browser code.
+ */
+export type BearerAuth =
+  | string
+  | ((ctx?: { forceRefresh?: boolean }) => string | Promise<string>);
 
 export type CheckoutSessionResult =
   | {
@@ -52,7 +61,20 @@ export interface CheckoutClient {
 
   /** Calls `POST /api/payment/link/auto/<projectId>` (or `/test`). */
   createCheckoutLink(
-    request: LinkRequest & { apiKey?: string; testMode?: boolean },
+    request: LinkRequest & {
+      /**
+       * Server-side Bearer token (`bsat_…`) or async token provider (for example
+       * `provider.getAccessToken` from `bitsnap-js/oauth`). Takes precedence over
+       * `apiKey` when both are provided. Never pass credentials in browser code.
+       */
+      auth?: BearerAuth;
+      /**
+       * @deprecated Use `auth` with an OAuth 2.1 access token (`bsat_…`) or
+       * token provider from `bitsnap-js/oauth` on the server instead.
+       */
+      apiKey?: string;
+      testMode?: boolean;
+    },
     options?: { headers?: Record<string, string> },
   ): Promise<CreateCheckoutLinkResult>;
 
@@ -61,6 +83,50 @@ export interface CheckoutClient {
     cart?: CartStore;
     removeLines?: (lines: PendingOrderLine[]) => Promise<unknown> | unknown;
   }): Promise<PendingOrderOutcome>;
+}
+
+const BROWSER_SECRET_PREFIXES = [
+  "bs_live_",
+  "bs_test_",
+  "api_",
+  "bscs_",
+  "bsrt_",
+  "bsat_",
+] as const;
+
+function stripAuthorizationHeader(
+  headers?: Record<string, string>,
+): Record<string, string> {
+  if (!headers) {
+    return {};
+  }
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === "authorization") {
+      continue;
+    }
+    out[key] = value;
+  }
+  return out;
+}
+
+function hasBrowserSecretHeader(headers?: Record<string, string>): boolean {
+  if (!headers) {
+    return false;
+  }
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() !== "authorization" || typeof value !== "string") {
+      continue;
+    }
+    const trimmed = value.trim();
+    const token = /^bearer\s+/i.test(trimmed)
+      ? trimmed.replace(/^bearer\s+/i, "").trim()
+      : trimmed;
+    if (BROWSER_SECRET_PREFIXES.some((prefix) => token.startsWith(prefix))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 async function readBody(response: Response): Promise<string> {
@@ -188,40 +254,101 @@ export function createCheckoutClient(
     },
 
     async createCheckoutLink(request, options) {
-      const { apiKey, testMode, ...rest } = request;
-      const bodyPayload: LinkRequest = {
-        ...injectReference(rest),
-        locale: rest.locale ?? config.locale,
-      };
-      const headers: Record<string, string> = {
-        ...createClientHeaders(config.clientTag),
-        ...options?.headers,
-        "Content-Type": "application/json",
-        ...(apiKey != null ? { Authorization: `Bearer ${apiKey}` } : {}),
-      };
+      const { auth, apiKey, testMode, ...rest } = request;
+      const effectiveAuth: BearerAuth | undefined =
+        auth !== undefined ? auth : apiKey;
 
-      const path = testMode
-        ? `/api/payment/link/auto/${encodeURIComponent(config.projectId)}/test`
-        : `/api/payment/link/auto/${encodeURIComponent(config.projectId)}`;
-
-      const response = await config.fetch(`${config.host}${path}`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(bodyPayload),
-      });
-
-      if (!response.ok) {
+      if (
+        typeof window !== "undefined" &&
+        (effectiveAuth != null || hasBrowserSecretHeader(options?.headers))
+      ) {
         return {
-          ...buyErrorFromResponse(response.status, await readBody(response)),
+          ...Err("browser-credentials-not-allowed", "badInput", {
+            message:
+              "Passing credentials (auth or apiKey) to createCheckoutLink is blocked in browser runtimes. Use server-side code for authenticated checkout links, or omit auth/apiKey for storefront checkout.",
+          }),
           status: "error" as const,
         };
       }
 
-      const payload: { url: string } = await response.json();
-      return {
-        status: "ok" as const,
-        redirectURL: payload.url,
+      const bodyPayload: LinkRequest = {
+        ...injectReference(rest),
+        locale: rest.locale ?? config.locale,
       };
+      const serializedBody = JSON.stringify(bodyPayload);
+      const path = testMode
+        ? `/api/payment/link/auto/${encodeURIComponent(config.projectId)}/test`
+        : `/api/payment/link/auto/${encodeURIComponent(config.projectId)}`;
+      const url = `${config.host}${path}`;
+
+      const isAuthFn = typeof effectiveAuth === "function";
+      const baseExtraHeaders =
+        effectiveAuth != null
+          ? stripAuthorizationHeader(options?.headers)
+          : options?.headers;
+
+      for (let attempt = 0; ; attempt++) {
+        let token: string | undefined;
+        if (effectiveAuth != null) {
+          if (isAuthFn) {
+            try {
+              token = await effectiveAuth({ forceRefresh: attempt > 0 });
+            } catch (err) {
+              const message =
+                err instanceof Error && err.message.trim().length > 0
+                  ? err.message
+                  : "Failed to resolve Bearer authentication token.";
+              return {
+                ...Err("auth-error", "badInput", { message, cause: err }),
+                status: "error" as const,
+              };
+            }
+          } else {
+            token = effectiveAuth;
+          }
+
+          if (typeof token !== "string" || token.trim() === "") {
+            return {
+              ...Err("invalid-auth-token", "badInput", {
+                message: "Authentication token must be a non-empty string.",
+              }),
+              status: "error" as const,
+            };
+          }
+          token = token.trim();
+        }
+
+        const headers: Record<string, string> = {
+          ...createClientHeaders(config.clientTag),
+          ...baseExtraHeaders,
+          "Content-Type": "application/json",
+          ...(token !== undefined ? { Authorization: `Bearer ${token}` } : {}),
+        };
+
+        const response = await config.fetch(url, {
+          method: "POST",
+          headers,
+          body: serializedBody,
+        });
+
+        if (response.status === 401 && isAuthFn && attempt === 0) {
+          await response.body?.cancel?.().catch(() => {});
+          continue;
+        }
+
+        if (!response.ok) {
+          return {
+            ...buyErrorFromResponse(response.status, await readBody(response)),
+            status: "error" as const,
+          };
+        }
+
+        const payload: { url: string } = await response.json();
+        return {
+          status: "ok" as const,
+          redirectURL: payload.url,
+        };
+      }
     },
 
     reconcilePendingOrder(options) {

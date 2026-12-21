@@ -40,6 +40,7 @@ export * from "./version";
 export * from "./config";
 export * from "./client-header";
 export * from "./transport";
+export type { BearerAuth } from "./cart/checkout";
 
 export interface ContactFacade {
   getForm(signal?: AbortSignal): Promise<ContactResult<ContactConfig>>;
