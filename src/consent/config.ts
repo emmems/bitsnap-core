@@ -1,5 +1,6 @@
 import {
   CONSENT_CATEGORIES,
+  type ConsentBranding,
   type ConsentChoices,
   type ConsentConfig,
   type ConsentService,
@@ -12,7 +13,8 @@ export function defaultConfig(): ConsentConfig {
   return {
     version: 1,
     theme: "auto",
-    position: "bottom",
+    position: "center",
+    useBranding: true,
     categories: { analytics: true, marketing: true, preferences: false },
     services: [],
     poweredBy: true,
@@ -20,7 +22,7 @@ export function defaultConfig(): ConsentConfig {
 }
 
 const THEMES = ["auto", "light", "dark"];
-const POSITIONS = ["bottom", "bottom-left", "bottom-right"];
+const POSITIONS = ["center", "bottom", "bottom-left", "bottom-right"];
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
@@ -35,6 +37,30 @@ export function safeUrl(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const url = value.trim();
   return /^(?:https?:\/\/|\/(?!\/)|#|\?)/i.test(url) ? url : undefined;
+}
+
+function cleanBranding(value: ConsentBranding): ConsentBranding {
+  const clean: ConsentBranding = {};
+  if (typeof value.name === "string" && value.name.trim()) clean.name = value.name.trim().slice(0, 160);
+  if (typeof value.dark === "boolean") clean.dark = value.dark;
+  if (typeof value.radiusPx === "number" && Number.isFinite(value.radiusPx)) {
+    clean.radiusPx = Math.max(0, Math.min(32, value.radiusPx));
+  }
+  for (const key of ["accentColor", "background", "text", "border"] as const) {
+    const color = safeColor(value[key]);
+    if (color) clean[key] = color;
+  }
+  for (const key of ["logoUrl", "darkLogoUrl"] as const) {
+    const src = value[key];
+    if (typeof src !== "string") continue;
+    try {
+      const url = new URL(src);
+      if (url.protocol === "https:" && !url.username && !url.password) clean[key] = url.href;
+    } catch {
+      // An invalid image must not prevent the visitor from choosing.
+    }
+  }
+  return clean;
 }
 
 function cleanServices(value: unknown): ConsentService[] {
@@ -70,6 +96,11 @@ export function mergeConfig(
     }
     if (THEMES.includes(layer.theme as string)) result.theme = layer.theme!;
     if (POSITIONS.includes(layer.position as string)) result.position = layer.position!;
+    if (typeof layer.useBranding === "boolean") result.useBranding = layer.useBranding;
+    // Replace the entire theme. A product without a logo must not inherit the shop logo.
+    if (layer.branding && typeof layer.branding === "object" && !Array.isArray(layer.branding)) {
+      result.branding = cleanBranding(layer.branding);
+    }
     const accent = safeColor(layer.accentColor);
     if (accent) result.accentColor = accent;
     const privacy = safeUrl(layer.privacyPolicyUrl);
@@ -84,6 +115,7 @@ export function mergeConfig(
     if (layer.services !== undefined) result.services = cleanServices(layer.services);
     if (layer.texts && typeof layer.texts === "object") result.texts = layer.texts;
   }
+  if (!result.useBranding) delete result.branding;
   return result;
 }
 

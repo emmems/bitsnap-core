@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { defaultConfig, mergeConfig, mergeTexts } from "../src/consent";
+import { contrastRatio, readableColors } from "../src/consent/contrast";
+import { PALETTE } from "../src/consent/styles";
+
+describe("consent appearance", () => {
+  it("uses center by default and preserves explicit positions and the decision version", () => {
+    expect(defaultConfig()).toMatchObject({ position: "center", useBranding: true, version: 1 });
+    expect(mergeConfig({ position: "unknown" as never }).position).toBe("center");
+    for (const position of ["bottom", "bottom-left", "bottom-right", "center"] as const) {
+      expect(mergeConfig({ version: 7 }, { position })).toMatchObject({ position, version: 7 });
+    }
+  });
+
+  it("replaces the whole shop appearance with the active product unless branding is off", () => {
+    const shop = { branding: { logoUrl: "https://shop.example/shop.png", name: "Shop", accentColor: "#abc" } };
+    const product = { branding: { name: "Product", radiusPx: 0, dark: false } };
+    expect(mergeConfig(shop).branding).toEqual(shop.branding);
+    expect(mergeConfig(shop, product).branding).toEqual(product.branding);
+    const custom = mergeConfig({ ...shop, useBranding: false, theme: "dark", accentColor: "#219" }, product);
+    expect(custom.branding).toBeUndefined();
+    expect(custom).toMatchObject({ theme: "dark", accentColor: "#219", useBranding: false });
+  });
+
+  it("limits branding to safe tokens even if an embed bypasses type checks", () => {
+    const branding = {
+      name: "  Demo ", logoUrl: "https://shop.example/logo.png", darkLogoUrl: "data:image/svg+xml,x",
+      accentColor: "#abcdef; background:url(...)", text: "#fff", background: "#003042",
+      customCss: "display:none", border: "rgb(0,0,0)", radiusPx: 2000, dark: true,
+    };
+    expect(mergeConfig({ branding }).branding).toEqual({
+      name: "Demo", logoUrl: branding.logoUrl, text: "#fff", background: "#003042", radiusPx: 32, dark: true,
+    });
+    for (const logoUrl of ["http://plain.example/x", "javascript:void()", "https://a:b@host.test", "/path", "bad"]) {
+      expect(mergeConfig({ branding: { logoUrl, radiusPx: NaN } }).branding).toEqual({});
+    }
+  });
+
+  it("guards text, control and focus contrast on arbitrary shop surfaces", () => {
+    for (const theme of [PALETTE.light, PALETTE.dark]) {
+      for (const background of ["#fff", "#000", "#777", "#123a79", "#fada01"]) {
+        for (const accentColor of [background, "#777", "#fff", "#000", "#ffeb3b"]) {
+          const colors = readableColors(theme, { background, accentColor, text: background });
+          for (const text of [colors.fg, colors.muted, colors.link]) {
+            expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(4.5);
+          }
+          for (const control of [colors.accent, colors.focus, colors.off]) {
+            expect(contrastRatio(control, background)).toBeGreaterThanOrEqual(3);
+          }
+          expect(contrastRatio(colors["on-accent"], colors.accent)).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+});
+
+describe("consent copy", () => {
+  it.each(["pl", "en"] as const)("names only the offered purposes in %s", (locale) => {
+    for (const analytics of [true, false]) {
+      for (const marketing of [true, false]) {
+        for (const preferences of [true, false]) {
+          const choices = { analytics, marketing, preferences };
+          const { description } = mergeTexts(locale, undefined, choices);
+          expect(/reklam|ads/.test(description)).toBe(marketing);
+          expect(/analizujemy|analyze/.test(description)).toBe(analytics);
+          expect(/ustawienia|preferences/.test(description)).toBe(preferences);
+          expect(description).not.toContain("undefined");
+          const custom = { [locale]: { title: "Headline", description: "Custom" } };
+          expect(mergeTexts(locale, custom, choices)).toMatchObject(custom[locale]);
+        }
+      }
+    }
+  });
+});

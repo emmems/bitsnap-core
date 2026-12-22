@@ -1,10 +1,29 @@
-import type { ConsentLocale, ConsentTexts } from "./types";
+import type { ConsentChoices, ConsentLocale, ConsentTexts } from "./types";
+
+/** Standalone embeds may have no cart. A storefront may supply more specific copy. */
+function description(locale: ConsentLocale, categories: ConsentChoices): string {
+  const pl = locale === "pl";
+  const essential = pl ? "Niezbędne cookies zapewniają działanie strony." : "Essential cookies keep this site working.";
+  const purposes: string[] = [];
+  if (categories.analytics) purposes.push(pl ? "analizujemy ruch na stronie" : "analyze site traffic");
+  if (categories.preferences) purposes.push(pl ? "zapamiętujemy Twoje ustawienia" : "remember your preferences");
+  if (categories.marketing) {
+    purposes.push(pl ? "dopasowujemy reklamy do Twoich zainteresowań" : "tailor ads to your interests");
+    purposes.push(pl ? "mierzymy ich skuteczność" : "measure their effectiveness");
+  }
+  if (!purposes.length) return essential;
+  const last = purposes.pop();
+  const join = pl ? " i " : " and ";
+  const actions = purposes.length ? purposes.join(", ") + join + last : last;
+  return essential + (pl ? " Za Twoją zgodą " : " With your consent, we ") + actions + ".";
+}
+
+const standard = { analytics: true, marketing: true, preferences: false };
 
 export const DEFAULT_TEXTS: Record<ConsentLocale, ConsentTexts> = {
   pl: {
-    title: "Szanujemy Twoją prywatność",
-    description:
-      "Używamy plików cookie, aby strona działała poprawnie. Za Twoją zgodą wykorzystujemy je też do statystyk, personalizacji i reklam. Możesz zaakceptować wszystkie, odrzucić wszystkie albo wybrać, na co się zgadzasz.",
+    title: "Jakich cookies możemy używać?",
+    description: description("pl", standard),
     acceptAll: "Akceptuj wszystkie",
     rejectAll: "Odrzuć wszystkie",
     settings: "Ustawienia",
@@ -12,22 +31,21 @@ export const DEFAULT_TEXTS: Record<ConsentLocale, ConsentTexts> = {
     close: "Zamknij",
     necessaryTitle: "Niezbędne",
     necessaryDescription:
-      "Potrzebne do działania strony: koszyk, zapamiętanie Twojego wyboru, bezpieczeństwo i czat ze sklepem, jeśli jest włączony. Nie można ich wyłączyć.",
+      "Zapewniają działanie strony i zapamiętują Twój wybór.",
     analyticsTitle: "Statystyki",
     analyticsDescription:
-      "Pomagają nam zrozumieć, jak odwiedzający korzystają ze strony, żebyśmy mogli ją ulepszać.",
+      "Pomagają nam zrozumieć, jak korzystasz ze strony.",
     marketingTitle: "Marketing",
     marketingDescription:
-      "Pozwalają mierzyć skuteczność reklam i pokazywać Ci oferty dopasowane do zainteresowań.",
+      "Pozwala dopasować reklamy i mierzyć ich skuteczność.",
     preferencesTitle: "Preferencje",
     preferencesDescription:
       "Zapamiętują Twoje ustawienia, na przykład język czy wygląd strony.",
     poweredBy: "Powered by",
   },
   en: {
-    title: "We value your privacy",
-    description:
-      "We use cookies to make this site work. With your consent we also use them for statistics, personalization and ads. You can accept all, reject all, or choose what you agree to.",
+    title: "Which cookies can we use?",
+    description: description("en", standard),
     acceptAll: "Accept all",
     rejectAll: "Reject all",
     settings: "Settings",
@@ -35,7 +53,7 @@ export const DEFAULT_TEXTS: Record<ConsentLocale, ConsentTexts> = {
     close: "Close",
     necessaryTitle: "Necessary",
     necessaryDescription:
-      "Needed for the site to work: the cart, remembering your choice, security, and shop chat when enabled. They cannot be turned off.",
+      "Keep the site working and remember your choice.",
     analyticsTitle: "Analytics",
     analyticsDescription:
       "Help us understand how visitors use the site, so we can improve it.",
@@ -74,8 +92,10 @@ export function resolveLocale(
 export function mergeTexts(
   locale: ConsentLocale,
   overrides?: Partial<Record<ConsentLocale, Partial<ConsentTexts>>>,
+  categories?: ConsentChoices,
 ): ConsentTexts {
   const merged = { ...DEFAULT_TEXTS[locale] };
+  if (categories) merged.description = description(locale, categories);
   const own = overrides?.[locale];
   if (own) {
     for (const key of Object.keys(merged) as (keyof ConsentTexts)[]) {

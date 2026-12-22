@@ -1,5 +1,5 @@
-import { contrastRatio, onColor } from "./contrast";
-import { UI_LABELS } from "./texts";
+import { onColor, readableColors } from "./contrast";
+import { DEFAULT_TEXTS, UI_LABELS } from "./texts";
 import { PALETTE, STYLES } from "./styles";
 import {
   CONSENT_CATEGORIES,
@@ -28,18 +28,20 @@ export type ConsentUI = {
   inset(): number;
   /** `focus` moves keyboard focus into the banner; leave it off when the banner opens on page load. */
   showBanner(focus?: boolean): void;
+  /** Once, for the current automatic banner only. A dismissal cancels it. */
+  whenBannerVisible(callback: () => void): void;
   showSettings(): void;
   hide(): void;
   destroy(): void;
 };
 
 const WORDMARK =
-  '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="currentColor" style="color:var(--fg)"/><circle cx="8" cy="8" r="3" fill="var(--bg)"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="15" height="12" viewBox="0 0 35 28" fill="none"><path d="M2 2V26M2 2H12A4 4 0 0 1 16 6V10A4 4 0 0 1 12 14H2M12 14A4 4 0 0 1 16 18V22A4 4 0 0 1 12 26H2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><circle cx="22.5" cy="5.6" r="2.5"/><circle cx="22.5" cy="14" r="2.5"/><circle cx="22.5" cy="22.4" r="2.5"/><circle cx="27.5" cy="9.8" r="2.5"/><circle cx="27.5" cy="18.2" r="2.5"/><circle cx="32.5" cy="14" r="2.5"/></g></svg>';
 
 const CLOSE_ICON =
   '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
 
-const FOCUSABLE = "button:not([disabled]),input:not([disabled]),a[href]";
+const FOCUSABLE = "button:not([disabled]),input:not([disabled]),a[href],summary";
 
 /**
  * How long the exit animation runs. The banner and the settings layer fade
@@ -63,11 +65,14 @@ export function createUI(options: UIOptions): ConsentUI {
   let banner: HTMLElement;
   let overlay: HTMLElement;
   let dialog: HTMLElement;
-  let settingsButton: HTMLElement;
+  let settingsButton: HTMLButtonElement;
   let layer: "none" | "banner" | "settings" = "none";
   let opener: HTMLElement | null = null;
+  let fromBanner = false;
+  const logos: HTMLImageElement[] = [];
   let media: MediaQueryList | null = null;
   let cartObserver: MutationObserver | null = null;
+  let impression: (() => void) | undefined;
   const toggles = new Map<ConsentCategory, HTMLInputElement>();
   /** The exit animations running right now; at most one per node. */
   const exits: Exit[] = [];
@@ -92,31 +97,45 @@ export function createUI(options: UIOptions): ConsentUI {
     return node;
   }
 
-  function powered(): HTMLElement {
+  function footer(): HTMLElement {
+    const foot = el("div", { class: "foot" });
+    if (config.privacyPolicyUrl) {
+      foot.append(el("a", {
+        class: "privacy", href: config.privacyPolicyUrl, target: "_blank", rel: "noopener noreferrer",
+      }, labels.privacy));
+    }
     const link = el("a", {
-      href: `https://bitsnap.pl/?utm_source=consent_banner&utm_medium=referral&utm_content=${encodeURIComponent(doc.location?.hostname ?? "")}`,
-      target: "_blank",
-      rel: "noopener",
+      class: "powered", href: "https://bitsnap.pl/", target: "_blank", rel: "noopener noreferrer",
     });
-    link.append(texts.poweredBy + " ");
     link.insertAdjacentHTML("beforeend", WORDMARK);
-    link.append(el("b", {}, "bitsnap"));
-    return el("div", { class: "foot" }, link);
+    link.append(el("span", {}, texts.poweredBy + " ", el("b", {}, "Bitsnap")));
+    foot.append(link);
+    return foot;
   }
 
-  function description(): HTMLElement {
-    const node = el("p", { class: "desc", id: "d" }, texts.description);
-    if (config.privacyPolicyUrl) {
-      node.append(
-        " ",
-        el(
-          "a",
-          { href: config.privacyPolicyUrl, target: "_blank", rel: "noopener" },
-          labels.privacy,
-        ),
-      );
+  function header(close: () => void): HTMLElement {
+    const head = el("div", { class: "head" });
+    const brand = config.branding;
+    if (brand?.logoUrl || brand?.darkLogoUrl) {
+      const logo = el("img", { alt: "", referrerpolicy: "no-referrer" });
+      logo.addEventListener("error", () => { logo.hidden = true; });
+      logos.push(logo);
+      head.append(logo);
     }
-    return node;
+    if (brand?.name) head.append(el("span", { class: "brand" }, brand.name));
+    const dismiss = button("x", "", close);
+    dismiss.setAttribute("aria-label", texts.close);
+    dismiss.insertAdjacentHTML("beforeend", CLOSE_ICON);
+    head.append(dismiss);
+    return head;
+  }
+
+  function actions(last: HTMLButtonElement): HTMLElement {
+    return el("div", { class: "actions" },
+      button("btn", texts.acceptAll, options.onAcceptAll),
+      button("btn", texts.rejectAll, options.onRejectAll),
+      last,
+    );
   }
 
   function buildBanner() {
@@ -135,77 +154,57 @@ export function createUI(options: UIOptions): ConsentUI {
       el(
         "div",
         { class: "inner" },
-        el("div", { class: "text" }, el("div", { class: "title", id: "t" }, texts.title), description()),
-        el(
-          "div",
-          { class: "actions" },
-          button("btn", texts.acceptAll, options.onAcceptAll),
-          button("btn", texts.rejectAll, options.onRejectAll),
-          settingsButton,
+        header(hide),
+        el("div", { class: "text" },
+          el("div", { class: "title", id: "t" }, texts.title),
+          el("p", { class: "desc", id: "d" }, texts.description),
         ),
-        powered(),
+        actions(settingsButton),
+        footer(),
       ),
     );
   }
 
   function category(id: ConsentCategory | "necessary"): HTMLElement {
-    const services = config.services.filter((service) => service.category === id);
-    const input = el("input", { type: "checkbox", role: "switch", "aria-labelledby": `l-${id}`, "aria-describedby": `p-${id}` });
+    const title = el("span", { class: "cat-title", id: `l-${id}` }, texts[`${id}Title`]);
+    const row = el(id === "necessary" ? "div" : "label", { class: "row" }, title);
     if (id === "necessary") {
-      input.checked = true;
-      input.disabled = true;
+      row.append(el("span", { class: "always" }, labels.always));
     } else {
+      const input = el("input", {
+        type: "checkbox", role: "switch", "aria-labelledby": `l-${id}`, "aria-describedby": `p-${id}`,
+      });
       toggles.set(id, input);
+      row.append(el("span", { class: "switch" }, input, el("span", { class: "track" })));
     }
-    const node = el(
-      "div",
-      { class: "cat" },
-      el(
-        "div",
-        { class: "row" },
-        el("span", { class: "cat-title", id: `l-${id}` }, texts[`${id}Title` as keyof ConsentTexts]),
-        el(
-          "span",
-          { style: "display:flex;align-items:center" },
-          ...(id === "necessary" ? [el("span", { class: "always" }, labels.always)] : []),
-          el("label", { class: "switch" }, input, el("span", { class: "track" })),
-        ),
-      ),
-      el("p", { id: `p-${id}` }, texts[`${id}Description` as keyof ConsentTexts]),
-    );
-    if (services.length > 0) {
-      node.append(
-        el("p", { class: "svc" }, el("b", {}, `${labels.services}: `), services.map((s) => s.name).join(", ")),
-      );
+    const node = el("div", { class: "cat" }, row, el("p", { id: `p-${id}` }, texts[`${id}Description`]));
+    for (const service of config.services) {
+      if (service.category !== id) continue;
+      if (service.cookies?.length) {
+        node.append(el("details", {}, el("summary", {}, service.name),
+          el("p", {}, "Cookies: ", service.cookies.join(", "))));
+      } else {
+        node.append(el("p", { class: "svc" }, service.name));
+      }
     }
     return node;
   }
 
   function buildSettings() {
-    const close = el("button", { type: "button", class: "x", "aria-label": texts.close });
-    close.insertAdjacentHTML("beforeend", CLOSE_ICON);
-    close.addEventListener("click", () => closeSettings());
     const body = el("div", { class: "d-body" }, category("necessary"));
     for (const id of CONSENT_CATEGORIES) {
       if (config.categories[id]) body.append(category(id));
     }
+    const heading = texts.settings !== DEFAULT_TEXTS[locale].settings
+      ? texts.settings
+      : locale === "pl" ? "Ustawienia cookies" : "Cookie settings";
     dialog = el(
       "div",
       { class: "dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "st", tabindex: "-1" },
-      el("div", { class: "d-head" }, el("div", { class: "title", id: "st" }, texts.settings), close),
+      header(closeSettings),
+      el("div", { class: "title", id: "st" }, heading),
       body,
-      el(
-        "div",
-        { class: "d-foot" },
-        el(
-          "div",
-          { class: "actions" },
-          button("btn", texts.save, () => options.onSave(readToggles())),
-          button("btn", texts.acceptAll, options.onAcceptAll),
-          button("btn", texts.rejectAll, options.onRejectAll),
-        ),
-        powered(),
-      ),
+      el("div", { class: "d-foot" }, actions(button("btn", texts.save, () => options.onSave(readToggles()))), footer()),
     );
     overlay = el("div", { class: "overlay" }, dialog);
     overlay.addEventListener("mousedown", (event) => {
@@ -220,22 +219,25 @@ export function createUI(options: UIOptions): ConsentUI {
   }
 
   function applyTheme() {
-    const dark = config.theme === "dark" || (config.theme === "auto" && !!media?.matches);
+    const brand = config.branding;
+    const brandDark = brand?.dark ?? (brand?.background ? onColor(brand.background) === "#ffffff" : undefined);
+    const dark = config.theme === "auto" ? brandDark ?? !!media?.matches : config.theme === "dark";
     root.setAttribute("data-theme", dark ? "dark" : "light");
-    applyAccent(dark);
-  }
-
-  /** A custom accent that is too faint on the dark background gives way to the dark theme's own. */
-  function applyAccent(dark: boolean) {
-    const accent = config.accentColor;
-    if (!accent) return;
-    if (dark && contrastRatio(accent, PALETTE.dark.bg) < 3) {
-      for (const name of ["--accent", "--focus", "--on-accent"]) root.style.removeProperty(name);
-      return;
+    // A forced light/dark theme should not inherit the opposite surface.
+    const surface = brandDark === undefined || dark === brandDark ? brand : undefined;
+    const colors = readableColors(PALETTE[dark ? "dark" : "light"], {
+      ...surface,
+      accentColor: brand ? brand.accentColor : config.accentColor,
+    });
+    for (const [name, value] of Object.entries(colors)) root.style.setProperty("--" + name, value);
+    if (brand?.radiusPx !== undefined) root.style.setProperty("--radius", brand.radiusPx + "px");
+    const logoUrl = dark ? brand?.darkLogoUrl ?? brand?.logoUrl : brand?.logoUrl ?? brand?.darkLogoUrl;
+    for (const logo of logos) {
+      if (logoUrl && logo.src !== logoUrl) {
+        logo.hidden = false;
+        logo.src = logoUrl;
+      }
     }
-    root.style.setProperty("--accent", accent);
-    root.style.setProperty("--focus", accent);
-    root.style.setProperty("--on-accent", onColor(accent));
   }
 
   function ensure() {
@@ -271,13 +273,29 @@ export function createUI(options: UIOptions): ConsentUI {
     const html = doc.documentElement;
     const mirror = () => {
       if (html.hasAttribute("data-bitsnap-cart-open")) root.setAttribute("data-cart-open", "");
-      else root.removeAttribute("data-cart-open");
+      else {
+        root.removeAttribute("data-cart-open");
+        reportVisible();
+      }
     };
     mirror();
     const Observer = doc.defaultView?.MutationObserver;
     if (typeof Observer !== "function") return;
     cartObserver = new Observer(mirror);
     cartObserver.observe(html, { attributes: true, attributeFilter: ["data-bitsnap-cart-open"] });
+  }
+
+  function reportVisible() {
+    if (!impression || layer !== "banner" || root.hasAttribute("data-cart-open")) return;
+    const callback = impression;
+    impression = undefined;
+    callback();
+  }
+
+  function whenBannerVisible(callback: () => void) {
+    if (layer !== "banner") return;
+    impression = callback;
+    reportVisible();
   }
 
   function focusables(): HTMLElement[] {
@@ -347,6 +365,11 @@ export function createUI(options: UIOptions): ConsentUI {
   }
 
   function onKeydown(event: KeyboardEvent) {
+    if (layer === "banner") {
+      // The cart owns Escape while it is open. Never consume a host page's key event.
+      if (event.key === "Escape" && !root.hasAttribute("data-cart-open")) hide();
+      return;
+    }
     if (layer !== "settings") return;
     if (event.key === "Escape") {
       event.preventDefault();
@@ -373,7 +396,7 @@ export function createUI(options: UIOptions): ConsentUI {
     try {
       ensure();
       layer = "banner";
-      doc.removeEventListener("keydown", onKeydown, true);
+      doc.addEventListener("keydown", onKeydown, true);
       hideNow(overlay);
       enter(banner);
       if (focus) banner.focus({ preventScroll: true });
@@ -386,11 +409,13 @@ export function createUI(options: UIOptions): ConsentUI {
     try {
       ensure();
       if (layer !== "settings") {
+        fromBanner = layer === "banner";
         const active = doc.activeElement as HTMLElement | null;
         opener = active && active !== host && active !== doc.body ? active : null;
       }
       const current = options.getChoices();
       toggles.forEach((input, key) => (input.checked = !!current?.[key]));
+      impression = undefined;
       layer = "settings";
       hideNow(banner);
       enter(overlay);
@@ -406,17 +431,19 @@ export function createUI(options: UIOptions): ConsentUI {
     if (layer !== "settings") return;
     doc.removeEventListener("keydown", onKeydown, true);
     exitTo(overlay);
-    if (options.hasChoice()) {
+    if (options.hasChoice() || !fromBanner) {
       layer = "none";
       opener?.focus?.({ preventScroll: true });
     } else {
       layer = "banner";
+      doc.addEventListener("keydown", onKeydown, true);
       enter(banner);
       settingsButton.focus({ preventScroll: true });
     }
   }
 
   function hide() {
+    impression = undefined;
     if (!host) return;
     doc.removeEventListener("keydown", onKeydown, true);
     const wasSettings = layer === "settings";
@@ -427,6 +454,7 @@ export function createUI(options: UIOptions): ConsentUI {
   }
 
   function destroy() {
+    impression = undefined;
     doc.removeEventListener("keydown", onKeydown, true);
     media?.removeEventListener?.("change", applyTheme);
     cartObserver?.disconnect();
@@ -438,5 +466,10 @@ export function createUI(options: UIOptions): ConsentUI {
     layer = "none";
   }
 
-  return { showBanner, showSettings, hide, destroy, inset: () => banner?.getBoundingClientRect().height ?? 0 };
+  function inset() {
+    if (layer !== "banner" || config.position === "center" || root.hasAttribute("data-cart-open")) return 0;
+    return banner.getBoundingClientRect().height;
+  }
+
+  return { showBanner, showSettings, whenBannerVisible, hide, destroy, inset };
 }

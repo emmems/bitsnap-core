@@ -2,6 +2,14 @@
 
 All notable changes to `@bitsnap/core` will be documented in this file.
 
+## 0.3.0
+
+### Minor Changes
+
+- Center the dismissible consent banner by default on desktop and mobile, keeping the three bottom positions and stored choices.
+- Add validated shop branding, category-aware Polish and English copy, per-service cookie details and a direct Bitsnap attribution link on both layers.
+- Count an automatic banner impression only after the open cart stops hiding it, unless the visitor has already decided or dismissed it.
+
 ## 0.2.1
 
 ### Patch Changes

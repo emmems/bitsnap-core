@@ -182,7 +182,7 @@ export function createConsent(options: ConsentOptions = {}): BitsnapConsentApi {
         doc,
         config,
         locale,
-        texts: localTexts(mergeTexts(locale, config.texts)),
+        texts: localTexts(mergeTexts(locale, config.texts, config.categories)),
         getChoices: () => state?.c ?? null,
         hasChoice: () => state !== null,
         onAcceptAll: () => commit(enabled({ analytics: true, marketing: true, preferences: true }), "accept_all"),
@@ -218,6 +218,8 @@ export function createConsent(options: ConsentOptions = {}): BitsnapConsentApi {
       categories ? { categories: { ...none(), ...categories } } : undefined,
       localLayer(),
     );
+    // A saved custom theme is dormant in shop mode. Explicit integration options still win.
+    if (config.branding && !options.theme) config.theme = "auto";
     if (doc.readyState === "loading") {
       await new Promise<void>((resolve) => doc.addEventListener("DOMContentLoaded", () => resolve(), { once: true }));
     }
@@ -243,7 +245,9 @@ export function createConsent(options: ConsentOptions = {}): BitsnapConsentApi {
     // A tracker that waits on `ready` has to see the final state, rejection included.
     pending.splice(0).forEach((fn) => safe(fn, undefined));
     // Counted after queued calls ran: a banner that acceptAll() closed at once was never seen.
-    if (!destroyed && !preview && !bannerOff && state === null) logShown();
+    if (!destroyed && !preview && !bannerOff && state === null) {
+      ensureUI()?.whenBannerVisible(logShown);
+    }
     safe(() => win.dispatchEvent(new win.CustomEvent("bitsnap:consent:ready")), undefined);
     return copy(state);
   })().catch(() => null);

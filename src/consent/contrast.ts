@@ -43,3 +43,24 @@ export function ensure(color: string, background: string, minimum: number): stri
   }
   return mix(high);
 }
+
+/** One accessible palette for the banner, modal and interactive states. */
+export function readableColors(
+  palette: { bg: string; fg: string; muted: string; border: string; off: string; accent: string },
+  overrides: { background?: string; text?: string; border?: string; accentColor?: string },
+) {
+  const bg = overrides.background ?? palette.bg;
+  const fg = ensure(overrides.text ?? palette.fg, bg, 4.5);
+  const accent = ensure(overrides.accentColor ?? palette.accent, bg, 3);
+  return {
+    bg,
+    fg,
+    accent,
+    "on-accent": ensure(onColor(accent), accent, 4.5),
+    muted: ensure(overrides.text ?? palette.muted, bg, 4.5),
+    border: overrides.border ?? palette.border,
+    off: ensure(palette.off, bg, 3),
+    link: ensure(accent, bg, 4.5),
+    focus: accent,
+  };
+}

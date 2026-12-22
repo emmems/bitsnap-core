@@ -4,7 +4,7 @@ export type ConsentChoices = Record<ConsentCategory, boolean>;
 
 export type ConsentTheme = "auto" | "light" | "dark";
 
-export type ConsentPosition = "bottom" | "bottom-left" | "bottom-right";
+export type ConsentPosition = "center" | "bottom" | "bottom-left" | "bottom-right";
 
 export type ConsentLocale = "pl" | "en";
 
@@ -42,7 +42,23 @@ export type ConsentService = {
   cookies?: string[];
 };
 
+/** Public shop theme tokens only. Logos must be HTTPS, colors opaque hexadecimal. */
+export type ConsentBranding = {
+  name?: string;
+  logoUrl?: string;
+  darkLogoUrl?: string;
+  accentColor?: string;
+  background?: string;
+  text?: string;
+  border?: string;
+  radiusPx?: number;
+  dark?: boolean;
+};
+
 export type ConsentConfig = {
+  /** Follow the shop theme unless the seller selected a custom appearance. */
+  useBranding?: boolean;
+  branding?: ConsentBranding;
   /** Banner version. A stored choice with a lower `bv` makes the banner ask again. */
   version: number;
   theme: ConsentTheme;
