@@ -55,6 +55,14 @@ describe("consent appearance", () => {
 });
 
 describe("consent copy", () => {
+  it.each([
+    ["pl", ["koszyk", "zapamiętanie Twojego wyboru", "bezpieczeństwo", "czat ze sklepem, jeśli jest włączony"]],
+    ["en", ["the cart", "remembering your choice", "security", "shop chat when enabled"]],
+  ] as const)("discloses essential features including conditional shop chat in %s", (locale, features) => {
+    const { necessaryDescription } = mergeTexts(locale);
+    for (const feature of features) expect(necessaryDescription).toContain(feature);
+  });
+
   it.each(["pl", "en"] as const)("names only the offered purposes in %s", (locale) => {
     for (const analytics of [true, false]) {
       for (const marketing of [true, false]) {

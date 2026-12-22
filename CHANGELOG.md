@@ -2,6 +2,12 @@
 
 All notable changes to `@bitsnap/core` will be documented in this file.
 
+## 0.3.1
+
+### Patch Changes
+
+- Restore the Polish and English descriptions of necessary cookies for the cart, saved choices, security and shop chat when enabled.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -31,7 +31,7 @@ export const DEFAULT_TEXTS: Record<ConsentLocale, ConsentTexts> = {
     close: "Zamknij",
     necessaryTitle: "Niezbędne",
     necessaryDescription:
-      "Zapewniają działanie strony i zapamiętują Twój wybór.",
+      "Potrzebne do działania strony: koszyk, zapamiętanie Twojego wyboru, bezpieczeństwo i czat ze sklepem, jeśli jest włączony. Nie można ich wyłączyć.",
     analyticsTitle: "Statystyki",
     analyticsDescription:
       "Pomagają nam zrozumieć, jak korzystasz ze strony.",
@@ -53,7 +53,7 @@ export const DEFAULT_TEXTS: Record<ConsentLocale, ConsentTexts> = {
     close: "Close",
     necessaryTitle: "Necessary",
     necessaryDescription:
-      "Keep the site working and remember your choice.",
+      "Needed for the site to work: the cart, remembering your choice, security, and shop chat when enabled. They cannot be turned off.",
     analyticsTitle: "Analytics",
     analyticsDescription:
       "Help us understand how visitors use the site, so we can improve it.",
