@@ -130,10 +130,11 @@ export function createUI(options: UIOptions): ConsentUI {
     return head;
   }
 
-  function actions(last: HTMLButtonElement): HTMLElement {
+  /** Reject, Accept, then the layer's own button. `rejectClass` is all that `equalButtons` changes. */
+  function actions(last: HTMLButtonElement, rejectClass = "btn alt"): HTMLElement {
     return el("div", { class: "actions" },
+      button(rejectClass, texts.rejectAll, options.onRejectAll),
       button("btn", texts.acceptAll, options.onAcceptAll),
-      button("btn", texts.rejectAll, options.onRejectAll),
       last,
     );
   }
@@ -159,7 +160,7 @@ export function createUI(options: UIOptions): ConsentUI {
           el("div", { class: "title", id: "t" }, texts.title),
           el("p", { class: "desc", id: "d" }, texts.description),
         ),
-        actions(settingsButton),
+        actions(settingsButton, config.equalButtons ? "btn" : undefined),
         footer(),
       ),
     );

@@ -2,6 +2,15 @@
 
 All notable changes to `@bitsnap/core` will be documented in this file.
 
+## 0.4.0
+
+### Minor Changes
+
+- Make "Accept all" the clear main button of the consent banner: "Reject all" is now outlined and stands to the left of the filled "Accept all", and "Settings" is an underlined text button. "Reject all" keeps the same size, font, row and layer, and full text contrast. In the settings layer only the order changes.
+- Keep "Reject all" and "Accept all" side by side at normal text size, also on 320 px screens. With much larger text they stack without breaking words.
+- Add `ConsentConfig.equalButtons`. With `true`, "Reject all" in the first layer is filled exactly like "Accept all"; absent or `false` keeps it outlined. It works in the project's remote config and in the page options, which win. Some EU authorities (Austria, Italy, France) want equal buttons, and this option gives them.
+- Visitors who already chose are not asked again, neither after the upgrade nor when `equalButtons` changes.
+
 ## 0.3.1
 
 ### Patch Changes

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defaultConfig, mergeConfig, mergeTexts } from "../src/consent";
 import { contrastRatio, readableColors } from "../src/consent/contrast";
-import { PALETTE } from "../src/consent/styles";
+import { PALETTE, STYLES } from "../src/consent/styles";
 
 describe("consent appearance", () => {
   it("uses center by default and preserves explicit positions and the decision version", () => {
@@ -51,6 +51,41 @@ describe("consent appearance", () => {
         }
       }
     }
+  });
+});
+
+describe("consent buttons", () => {
+  it("keeps equalButtons off by default, takes only booleans, and lets a later layer win", () => {
+    expect(defaultConfig().equalButtons).toBeUndefined();
+    expect(mergeConfig({ equalButtons: true }).equalButtons).toBe(true);
+    expect(mergeConfig({ equalButtons: true }, {}, null).equalButtons).toBe(true);
+    expect(mergeConfig({ equalButtons: true }, { equalButtons: false }).equalButtons).toBe(false);
+    expect(mergeConfig({ equalButtons: false }, { equalButtons: true }).equalButtons).toBe(true);
+    for (const bad of ["true", "false", 1, 0, null, {}]) {
+      expect(mergeConfig({ equalButtons: true }, { equalButtons: bad as never }).equalButtons).toBe(true);
+      expect(mergeConfig({ equalButtons: bad as never }).equalButtons).toBeUndefined();
+    }
+  });
+
+  it("outlines Reject after the fill rule, and lays the row out as a grid", () => {
+    const fill = STYLES.indexOf(".btn{background:var(--accent);color:var(--on-accent)}");
+    const outline = STYLES.indexOf(".alt,.dialog .btn:not(:last-child){border-color:var(--off);background:transparent;color:var(--fg)}");
+    expect(fill).toBeGreaterThan(-1);
+    expect(outline).toBeGreaterThan(fill);
+    expect(STYLES).toContain(".actions{grid-area:actions;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,calc(50% - 4px))),1fr));gap:8px}");
+    expect(STYLES).toContain(".actions>:last-child{grid-column:1/-1}");
+    expect(STYLES).toMatch(/@media\(min-width:641px\)\{\s*\.bottom \.actions\{grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,8\.5em\),1fr\)\)\}\s*\.bottom \.actions>:last-child\{grid-column:auto\}/);
+    expect(STYLES).not.toMatch(/\.link-btn:hover\{[^}]*box-shadow/);
+  });
+
+  it.each(["light", "dark"] as const)("passes contrast with the default %s colours", (theme) => {
+    const p = PALETTE[theme];
+    const c = readableColors(p, {});
+    const { bg } = p;
+    expect(c).toMatchObject({ fg: p.fg, off: p.off, accent: p.accent }); // nothing had to be corrected
+    for (const text of [c.fg, c.muted, c.link]) expect(contrastRatio(text, bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(c["on-accent"], c.accent)).toBeGreaterThanOrEqual(4.5);
+    for (const control of [c.accent, c.off, c.focus]) expect(contrastRatio(control, bg)).toBeGreaterThanOrEqual(3);
   });
 });
 

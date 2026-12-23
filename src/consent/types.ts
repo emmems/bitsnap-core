@@ -64,6 +64,11 @@ export type ConsentConfig = {
   theme: ConsentTheme;
   accentColor?: string;
   position: ConsentPosition;
+  /**
+   * First layer only: `true` fills "Reject all" exactly like "Accept all". Off by default, so
+   * "Reject all" is outlined. Some EU authorities (Austria, Italy, France) want equal buttons.
+   */
+  equalButtons?: boolean;
   privacyPolicyUrl?: string;
   categories: ConsentChoices;
   services: ConsentService[];

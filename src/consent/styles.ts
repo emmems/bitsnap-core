@@ -32,8 +32,7 @@ button,input{font:inherit;color:inherit}
 .banner.enter,.dialog.enter{animation:in .22s ease-out}
 .banner.closing{animation:out .2s ease-in forwards;pointer-events:none}
 .bottom{left:0;right:0;bottom:0;border-top:1px solid var(--border);box-shadow:0 -8px 28px rgba(15,23,42,.12);padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px))}
-.bottom .inner{display:grid;grid-template-columns:minmax(0,1fr) 452px;grid-template-areas:"head head" "text actions" "foot actions";gap:6px 32px;align-items:center;max-width:1120px;margin:auto}
-.bottom .link-btn{flex:1 1 112px}
+.bottom .inner{display:grid;grid-template-columns:minmax(0,1fr) 480px;grid-template-areas:"head head" "text actions" "foot actions";gap:6px 32px;align-items:center;max-width:1120px;margin:auto}
 .card,.dialog{border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 12px 40px rgba(15,23,42,.22)}
 .card{bottom:16px;width:min(400px,calc(100% - 32px))}
 .bottom-left{left:16px}
@@ -49,12 +48,14 @@ button,input{font:inherit;color:inherit}
 .title{font-size:22px;font-weight:650;line-height:1.28;letter-spacing:-.02em;text-wrap:balance;margin:0 0 8px}
 .bottom .title{font-size:18px}
 .desc,.cat p{margin:0;color:var(--muted);text-wrap:pretty}
-.actions{grid-area:actions;display:flex;flex-wrap:wrap;gap:8px}
-.btn,.link-btn{display:block;flex:1 1 150px;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--accent);border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.actions{grid-area:actions;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,calc(50% - 4px))),1fr));gap:8px}
+.actions>:last-child{grid-column:1/-1}
+.btn,.link-btn{display:block;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--accent);border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
 .btn{background:var(--accent);color:var(--on-accent)}
-.link-btn,.dialog .btn:not(:last-child){border-color:var(--off);background:transparent;color:var(--fg)}
-.btn:hover,.link-btn:hover{box-shadow:inset 0 0 0 1px currentColor}
-.card .link-btn,.dialog .btn:last-child{flex-basis:100%}
+.alt,.dialog .btn:not(:last-child){border-color:var(--off);background:transparent;color:var(--fg)}
+.link-btn{border-color:transparent;background:transparent;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.btn:hover{box-shadow:inset 0 0 0 1px currentColor}
+.link-btn:hover{text-decoration-thickness:2px}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible+.track{outline:2px solid var(--focus);outline-offset:2px}
 .foot{grid-area:foot;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
 .foot a{color:inherit;text-underline-offset:3px;display:inline-flex;align-items:center;gap:5px;min-height:28px}
@@ -87,17 +88,19 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 input:checked+.track{background:var(--accent);border-color:var(--accent)}
 input:checked+.track::after{transform:translateX(16px);background:var(--on-accent)}
 .d-foot{display:flex;flex-direction:column;gap:10px;padding-top:6px}
-.dialog .btn:not(:last-child){flex-basis:45%}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px)}}
 @keyframes fadeout{from{opacity:1}to{opacity:0}}
+@media(min-width:641px){
+.bottom .actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr))}
+.bottom .actions>:last-child{grid-column:auto}
+}
 @media(max-width:960px){
 .bottom .inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "text" "actions" "foot";gap:12px}
 }
 @media(max-width:640px){
 .bottom{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
-.bottom .link-btn{flex-basis:100%}
 .card,.dialog{padding:16px}
 .card:not(.center){left:8px;right:8px;bottom:8px;width:auto}
 .title{font-size:21px}

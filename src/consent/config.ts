@@ -96,6 +96,7 @@ export function mergeConfig(
     }
     if (THEMES.includes(layer.theme as string)) result.theme = layer.theme!;
     if (POSITIONS.includes(layer.position as string)) result.position = layer.position!;
+    if (typeof layer.equalButtons === "boolean") result.equalButtons = layer.equalButtons;
     if (typeof layer.useBranding === "boolean") result.useBranding = layer.useBranding;
     // Replace the entire theme. A product without a logo must not inherit the shop logo.
     if (layer.branding && typeof layer.branding === "object" && !Array.isArray(layer.branding)) {

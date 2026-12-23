@@ -90,6 +90,18 @@ if (result.status === "ok") {
 
 When `auth` is a function, `createCheckoutLink` automatically retries once on HTTP `401` by calling `auth({ forceRefresh: true })`. Passing credentials (`auth` or the deprecated `apiKey` alias) in a browser runtime is blocked and returns `{ status: "error", ERR: true, ... }` without throwing. For full server-to-server `/api/v1` and OAuth M2M operations, use [`bitsnap-js`](https://github.com/emmems/bitsnap-js).
 
+## Consent Banner Buttons
+
+In the first layer "Reject all" is outlined and "Accept all" is filled. Both have the same size and stand in the same row. Some EU authorities (Austria, Italy, France) want equal buttons. Set `equalButtons` to get them:
+
+```ts
+import { createConsent } from "@bitsnap/core/consent";
+
+createConsent({ projectKey: "your-project-id", config: { equalButtons: true } });
+```
+
+`equalButtons: true` fills "Reject all" exactly like "Accept all". The settings layer does not change: the two buttons are already equal there. The option can also come from the project's remote config; the page's `config` wins, so `false` switches it off. Changing it never asks visitors for consent again.
+
 ## SSR Safety & Custom `StorageAdapter`
 
 By default, `@bitsnap/core` uses a safe `localStorage` adapter that gracefully becomes a no-op during server-side rendering (`typeof window === "undefined"`) or when storage is blocked.
