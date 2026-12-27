@@ -73,6 +73,7 @@ export type Channel = (typeof CHANNELS)[number];
 export const PAGE_TYPES = [
   "shop",
   "catalog",
+  "site",
   "product",
   "cart",
   "checkout",
@@ -125,6 +126,29 @@ export const STOREFRONT_EVENT_SPEC = {
     availability: "enum:in_stock|out_of_stock|preorder",
   },
   variant_selected: {},
+  /**
+   * The search of a shop hosted by Bitsnap (docs/shop-search-plan.md §2). Never the text of the query, only its
+   * length. `box`: the header or catalog box, once the buyer stops typing, with the rows it shows (at most 10);
+   * `results_page`: `/szukaj`, with all matches. `answer_count`: answer cards (returns, delivery, terms, contact).
+   */
+  shop_search_performed: {
+    surface: "enum:box|results_page",
+    query_len: "number",
+    result_count: "number",
+    answer_count: "number",
+    relaxed: "boolean",
+  },
+  /** Sent after `shop_search_performed` when there was neither a result nor an answer card. */
+  shop_search_zero_results: {
+    surface: "enum:box|results_page",
+    query_len: "number",
+  },
+  /** `position`: 0-based place in the list of its kind. A product has `product_id` in the envelope. */
+  shop_search_result_clicked: {
+    surface: "enum:box|results_page",
+    result_kind: "enum:product|category|page|answer",
+    position: "number",
+  },
   add_to_cart: { qty: "number", ...MONEY },
   remove_from_cart: { qty: "number", ...MONEY },
   cart_opened: { item_count: "number", ...MONEY },
@@ -184,6 +208,67 @@ export const STOREFRONT_EVENT_SPEC = {
     /** 1..5. */
     rating: "number",
   },
+  // 3D print quote page (docs/3d-quote-pricing-plan.md D1). Only the seller's config ids, numbers and
+  // enums: no file name, free text or contact data.
+  quote_model_loaded: {
+    service_type: "enum:print3d|custom|laser?",
+    /** File extension of the model: stl, obj, 3mf, or a drawing: svg, dxf (V2). */
+    format: "string",
+    volume_cm3: "number?",
+    longest_side_mm: "number",
+    watertight: "boolean?",
+    outcome: "enum:ok|too_large|invalid|refused",
+  },
+  quote_priced: {
+    service_type: "enum:print3d|custom|laser?",
+    material_id: "string",
+    option_ids: "string[]",
+    color_mode: "enum:single|multi?",
+    quantity: "number",
+    /** Quantity-discount tier in basis points, when one applies. */
+    tier_bp: "number?",
+    blocked: "enum:none|too_large|manual|over_limit",
+    ...MONEY,
+  },
+  quote_laser_ops: {
+    layers: "number",
+    auto_confirmed: "number",
+    changed: "number",
+    excluded: "number",
+  },
+  quote_laser_view: {
+    view: "enum:2d|3d|top|front|side",
+    ok: "boolean",
+    tris: "number?",
+    ms_first_frame: "number?",
+    reason: "enum:complexity|empty|failed?",
+  },
+  // One event per suggested key. The key itself may contain a layer label.
+  quote_laser_suggestion: { outcome: "enum:accepted|changed" },
+  quote_template: { id: "string", stage: "string" },
+  quote_step: {
+    service_type: "enum:print3d|custom|laser?",
+    step: "enum:start|model|material|options|contact|template",
+  },
+  /**
+   * The unfinished quote kept in the buyer's browser: offered on return, restored, or thrown away. `models` is the
+   * number of models in it.
+   */
+  quote_draft: {
+    service_type: "enum:print3d|custom|laser?",
+    action: "enum:offered|restored|discarded",
+    models: "number",
+  },
+  /**
+   * The browser's view of an accepted submit. `value_minor` and `currency` are absent for a request
+   * that has no price. The server twin (Basin only) is `quote_received` in `business_events`.
+   */
+  quote_submitted: {
+    service_type: "enum:print3d|custom|laser?",
+    intent: "enum:pay|request",
+    value_minor: "number?",
+    currency: "string?",
+  },
   /** Written by the collector's POST /consent, never sent to POST /e. */
   consent_updated: {
     consent_id: "string",
@@ -204,6 +289,10 @@ export const STOREFRONT_EVENT_SPEC = {
 
 /** Merchant behaviour in /app, sent through the same tracker core. */
 export const APP_EVENT_SPEC = {
+  laser_configurator_published: {},
+  laser_price_list_imported: { rows: "number", source: "enum:tsv|csv|json|ai" },
+  laser_export_downloaded: { kind: "enum:svg|job_sheet|dxf" },
+  quotes_type_filter_used: { type: "enum:print3d|custom|laser" },
   app_page_view: { route: "string", previous_route: "string?" },
   insight_shown: { insight_type: "string", rank: "number", category: "string" },
   insight_clicked: {
@@ -240,6 +329,61 @@ export const APP_EVENT_SPEC = {
   help_opened: { topic: "string?" },
   ai_assistant_used: { topic: "string?" },
   member_invited: { role: "string" },
+  // Guided setup (docs/guided-setup-plan.md P0): the start questions, the offers and the help.
+  start_question_answered: { question: "string", answer: "string?" },
+  start_skipped: { step: "string?" },
+  offer_shown: { offer: "string", surface: "string?" },
+  offer_clicked: { offer: "string", surface: "string?" },
+  offer_enabled: { offer: "string", surface: "string?" },
+  offer_dismissed: { offer: "string", surface: "string?", action: "string?" },
+  help_chat_opened: { surface: "string?" },
+  help_call_opened: { surface: "string?" },
+  assistant_action_used: { action: "string", step: "string?" },
+  /** method: copy | share_sheet | qr_download. A real share: counts as the "share link" setup step. */
+  share_link_copied: { surface: "string?", method: "string?" },
+  /** A share target opened (channel: facebook | whatsapp | email); opened, not shared, so no setup step. */
+  share_link_opened: { surface: "string?", channel: "string" },
+  // The way from sign-up to payments. Not `consent_shown`: that is the cookie banner of a shop.
+  /** The terms page of a seller's account (`/app/zgody`). kind: first | update (a new version of the texts). */
+  legal_consent_shown: { kind: "string" },
+  legal_consent_accepted: { kind: "string" },
+  /**
+   * What the "Jaką bramkę płatności wybrać?" wizard ended on. outcome: recommend | compare | contract | all (the plain
+   * lists); gateway: the one recommended; reason: why it only compares. Never the seller's answers.
+   */
+  gateway_wizard_result: { outcome: "string", gateway: "string?", reason: "string?" },
+  // Brand font upload refused (docs/custom-font-branding-plan.md §5): how many sellers hit each error.
+  /** code: not_woff2 | too_large | empty | storage_limit | plan_required | …; surface: branding_card | theme_editor | configurators. */
+  brand_font_upload_failed: { code: "string", surface: "string" },
+  // Typed extraction in dashboard forms (docs/clairic-extraction-plan.md §B.5). Codes and counts only:
+  // the pasted text, file names and the values read never leave the browser in an event.
+  /** input: text | image | pdf | mixed. surface: products_new | start | editor_gpsr | chat_lead | … */
+  extraction_started: { profile: "string", surface: "string", input: "string" },
+  /** outcome: ok | empty | error | timeout | skipped | capped | cancelled. */
+  extraction_result: {
+    profile: "string",
+    surface: "string",
+    outcome: "string",
+    fields_found: "number",
+    duration_ms: "number",
+    run_id: "string?",
+  },
+  /** decision: accepted | edited | cleared. bucket: high (≥0.85) | mid (≥0.6) | low. */
+  extraction_field_decision: {
+    profile: "string",
+    surface: "string?",
+    field: "string",
+    decision: "string",
+    bucket: "string",
+  },
+  /** The cohort marker: a draft was created from an extraction (accepted of offered suggestions). */
+  extraction_draft_created: {
+    profile: "string",
+    surface: "string",
+    template_id: "string?",
+    accepted: "number",
+    offered: "number",
+  },
 } as const;
 
 const TX = {
@@ -254,8 +398,14 @@ const SUB = {
   currency: "string?",
 } as const;
 
+const LESSON_PREVIEW = {
+  preview_id: "string",
+  course_id: "number",
+  lesson_id: "number",
+} as const;
+
 /**
- * Emitted by the Bitsnap backend only. The lower-cased `EventType` of
+ * Emitted by instapay only. The lower-cased `EventType` of
  * server/event-system/event.list.ts maps 1:1 to the first group.
  */
 export const BUSINESS_EVENT_SPEC = {
@@ -284,6 +434,9 @@ export const BUSINESS_EVENT_SPEC = {
     commission_minor: "number",
     currency: "string",
   },
+  gift_sent: {},
+  gift_claimed: {},
+  gift_revoked: {},
   // Added by the analytics work.
   checkout_session_created: {
     item_count: "number",
@@ -306,7 +459,38 @@ export const BUSINESS_EVENT_SPEC = {
     reason: "string?",
     ...MONEY,
   },
+  // Order editing (docs/order-editing-plan.md §4): a merchant changed an order. `delta_minor` is the
+  // change of the order total (new − old), 0 for a buyer-data edit; revenue reconciles from it.
+  order_edited: {
+    delta_minor: "number",
+    total_minor: "number",
+    currency: "string",
+    settlement: "string?",
+  },
   return_requested: { item_count: "number", reason_code: "string?" },
+  // 3D print quotes (docs/3d-quote-pricing-plan.md D2): a state change of a quote. `value_minor` is the
+  // gross amount the server holds for the quote (never the browser's). Named `quote_received` and not
+  // `quote_submitted`, because the browser event of that name is in `storefront_events` and a name
+  // belongs to one stream.
+  quote_received: {
+    service_type: "enum:print3d|custom|laser?",
+    intent: "enum:pay|request",
+    value_minor: "number?",
+    currency: "string?",
+  },
+  quote_price_proposed: {
+    service_type: "enum:print3d|custom|laser?",
+    ...MONEY,
+  },
+  quote_paid: { service_type: "enum:print3d|custom|laser?", ...MONEY },
+  // The deposit of a staged quote is in (the amount of the deposit). Stable `event_id` per quote. The quote is paid
+  // in full only with its balance (`quote_paid`).
+  quote_deposit_paid: { service_type: "enum:print3d|custom|laser?", ...MONEY },
+  quote_rejected: {
+    service_type: "enum:print3d|custom|laser?",
+    value_minor: "number?",
+    currency: "string?",
+  },
   automation_run_completed: {
     automation_id: "string",
     status: "string",
@@ -320,6 +504,11 @@ export const BUSINESS_EVENT_SPEC = {
   },
   recovery_email_sent: { step: "number?" },
   recovery_link_clicked: {},
+  lesson_preview_viewed: LESSON_PREVIEW,
+  lesson_preview_started: LESSON_PREVIEW,
+  lesson_preview_progress: { ...LESSON_PREVIEW, milestone: "enum:25|50|75" },
+  lesson_preview_completed: LESSON_PREVIEW,
+  lesson_preview_signup_confirmed: LESSON_PREVIEW,
   api_request: {
     /** Route template without ids or query, e.g. `/api/rpc/public.v1.PublicApiService/ListProducts`. */
     endpoint: "string",
@@ -350,7 +539,9 @@ export type BusinessEventName = keyof typeof BUSINESS_EVENT_SPEC;
 export type EventName = StorefrontEventName | AppEventName | BusinessEventName;
 
 export const EVENT_NAMES = {
-  storefront_events: Object.keys(STOREFRONT_EVENT_SPEC) as StorefrontEventName[],
+  storefront_events: Object.keys(
+    STOREFRONT_EVENT_SPEC,
+  ) as StorefrontEventName[],
   app_events: Object.keys(APP_EVENT_SPEC) as AppEventName[],
   business_events: Object.keys(BUSINESS_EVENT_SPEC) as BusinessEventName[],
 } as const;
@@ -433,7 +624,7 @@ export interface ClientEvent<E extends EventName = EventName> {
   props: EventProps<E>;
   /**
    * Only honoured for `source: "dashboard"`: the hashed Clerk user id computed
-   * by the Bitsnap backend and handed to the dashboard tracker. Ignored for every other
+   * by instapay and handed to the dashboard tracker. Ignored for every other
    * source (the collector computes `visitor_id` itself).
    */
   visitor_id?: string | null;
@@ -523,7 +714,21 @@ export type ConsentConfig = {
   version: number;
   theme: "auto" | "light" | "dark";
   accentColor?: string;
-  position: "bottom" | "bottom-left" | "bottom-right";
+  position: "bottom" | "bottom-left" | "bottom-right" | "center";
+  /** `true` = "Reject all" is filled like "Accept all" in the first layer; absent or `false` = outlined. */
+  equalButtons?: boolean;
+  useBranding?: boolean;
+  branding?: {
+    name?: string;
+    logoUrl?: string;
+    darkLogoUrl?: string;
+    accentColor?: string;
+    background?: string;
+    text?: string;
+    border?: string;
+    radiusPx?: number;
+    dark?: boolean;
+  };
   privacyPolicyUrl?: string;
   categories: { analytics: boolean; marketing: boolean; preferences: boolean };
   services: Array<{
@@ -594,7 +799,10 @@ export interface ConsentShownBody {
 export type ConsentBody = ConsentLogBody | ConsentShownBody;
 
 /** `bitsnap_consent`, or `bitsnap_consent_<projectKey>` for `data-scope="project"`. */
-export function consentCookieName(scope: "site" | "project", projectKey?: string): string {
+export function consentCookieName(
+  scope: "site" | "project",
+  projectKey?: string,
+): string {
   if (scope === "project") {
     if (!projectKey) throw new Error("projectKey required for project scope");
     return `${CONSENT_COOKIE_NAME}_${normalizeProjectKey(projectKey)}`;
@@ -606,7 +814,9 @@ export function consentCookieName(scope: "site" | "project", projectKey?: string
  * Decodes the value of a consent cookie (§11.3). Null when it is not base64url
  * JSON of the documented shape (`v` 1 and a boolean per category).
  */
-export function parseConsentCookie(value: string | null | undefined): ConsentCookie | null {
+export function parseConsentCookie(
+  value: string | null | undefined,
+): ConsentCookie | null {
   if (!value || !/^[A-Za-z0-9_-]+$/.test(value)) return null;
   try {
     const padded = value.replace(/-/g, "+").replace(/_/g, "/");
@@ -650,7 +860,8 @@ export function normalizeProjectKey(key: string): string | null {
 // X-Bitsnap-Client
 // ---------------------------------------------------------------------------
 
-const CLIENT_RE = /^([a-z][a-z0-9-]{0,39})@(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]{1,20})?)$/;
+const CLIENT_RE =
+  /^([a-z][a-z0-9-]{0,39})@(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]{1,20})?)$/;
 
 /** `<package>@<version>`, e.g. `bitsnap-react@1.9.0`. Also the shape of `sdk`. */
 export function parseClientHeader(
@@ -672,7 +883,10 @@ const MAX_QUERY_VALUE = LIMITS.utm;
  * (someone put an email in a tag). The collector runs every client-supplied
  * `utm_*` and `ref_code` through it again.
  */
-export function cleanValue(v: string | null | undefined, max: number): string | null {
+export function cleanValue(
+  v: string | null | undefined,
+  max: number,
+): string | null {
   if (v == null) return null;
   const t = v.trim();
   // An "@" means someone put an email in a campaign tag: drop the value.
@@ -756,7 +970,8 @@ export function stripUrl(url: string, base?: string): string | null {
   return `${u.protocol}//${u.host}${sanitizePath(u.pathname)}${qs ? `?${qs}` : ""}`;
 }
 
-const HOSTNAME_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
+const HOSTNAME_RE =
+  /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
 
 /** A plain DNS hostname (lower-cased), or null: no scheme, port, path, userinfo or "@". */
 export function cleanHostname(
@@ -776,7 +991,9 @@ export function cleanId(v: string | null | undefined): string | null {
 }
 
 /** Host of a referrer URL, or null (also null for non-http(s) referrers). */
-export function referrerHost(referrer: string | null | undefined): string | null {
+export function referrerHost(
+  referrer: string | null | undefined,
+): string | null {
   if (!referrer) return null;
   try {
     const u = new URL(referrer);
@@ -807,12 +1024,12 @@ export function isBotUserAgent(ua: string | null | undefined): boolean {
 const encoder = new TextEncoder();
 
 async function hmacSha256(
-  key: Uint8Array,
+  key: Uint8Array<ArrayBuffer>,
   message: string,
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const cryptoKey = await crypto.subtle.importKey(
     "raw",
-    key as BufferSource,
+    key,
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
@@ -837,7 +1054,7 @@ export function utcDate(ms: number): string {
  * IP as hashed: lower-case; IPv4 unchanged; IPv4-mapped IPv6 (`::ffff:1.2.3.4`
  * or `::ffff:102:304`) becomes plain IPv4; any other IPv6, including one with
  * an embedded dotted quad (`64:ff9b::1.2.3.4`), is cut to its /64 (first four
- * hextets, canonical form `a:b:c:d::`). Both the Worker and the Bitsnap backend
+ * hextets, canonical form `a:b:c:d::`). Both the Worker and the instapay
  * server MUST call this on the client IP before `computeVisitorId`.
  */
 export function normalizeIp(ip: string): string {
@@ -859,7 +1076,9 @@ export function normalizeIp(ip: string): string {
   const headParts = head ? head.split(":") : [];
   const tailParts = tail !== undefined && tail !== "" ? tail.split(":") : [];
   const fill =
-    tail === undefined ? 0 : Math.max(0, 8 - headParts.length - tailParts.length);
+    tail === undefined
+      ? 0
+      : Math.max(0, 8 - headParts.length - tailParts.length);
   const groups = [...headParts, ...Array<string>(fill).fill("0"), ...tailParts];
   if (groups.length !== 8) return s;
   const h = groups.map((g) => Number.parseInt(g, 16) || 0);
@@ -875,7 +1094,7 @@ export function normalizeIp(ip: string): string {
 }
 
 /**
- * Cookieless visitor id, identical in the Worker and the Bitsnap backend server.
+ * Cookieless visitor id, identical in the Worker and the instapay server.
  *
  *   day_secret = HMAC-SHA256(key = utf8(masterSecret), msg = utf8("YYYY-MM-DD"))   // 32 raw bytes
  *   visitor_id = base64url(HMAC-SHA256(key = day_secret, msg = utf8(ip + "\n" + ua + "\n" + projectId))).slice(0, 22)
@@ -909,6 +1128,9 @@ export function clientIdCookieName(projectKey: string): string {
 
 /** Value of the `bs_vid_<projectKey>` cookie: 16 random bytes, base64url without padding. */
 export const CLIENT_ID_RE = /^[A-Za-z0-9_-]{22}$/;
+
+/** Daily visitor id (22 base64url chars) or consented visitor id (`p_` + 22 base64url chars). */
+export const VISITOR_ID_RE = /^(?:p_)?[A-Za-z0-9_-]{22}$/;
 
 /**
  * Stable visitor id of a browser that granted analytics consent (contract §6).
@@ -970,7 +1192,9 @@ function checkPropValue(spec: string, value: unknown): boolean {
   const optional = spec.endsWith("?");
   const type = optional ? spec.slice(0, -1) : spec;
   if (type.startsWith("enum:")) {
-    return typeof value === "string" && type.slice(5).split("|").includes(value);
+    return (
+      typeof value === "string" && type.slice(5).split("|").includes(value)
+    );
   }
   switch (type) {
     case "string":
@@ -983,7 +1207,9 @@ function checkPropValue(spec: string, value: unknown): boolean {
       return (
         Array.isArray(value) &&
         value.length <= LIMITS.maxPropArray &&
-        value.every((x) => typeof x === "string" && x.length <= LIMITS.maxPropString)
+        value.every(
+          (x) => typeof x === "string" && x.length <= LIMITS.maxPropString,
+        )
       );
     case "number[]":
       return (
@@ -1037,7 +1263,8 @@ function hasEmailLike(value: unknown): boolean {
 export function sanitizeProps(
   event: string,
   props: unknown,
-): { ok: true; props: Record<string, unknown> } | { ok: false; reason: string } {
+):
+  { ok: true; props: Record<string, unknown> } | { ok: false; reason: string } {
   if (!isEventName(event)) return { ok: false, reason: "unknown_event" };
   const spec = (EVENT_SPEC as Record<string, Record<string, string>>)[event];
   if (!spec) return { ok: false, reason: "unknown_event" };
@@ -1046,14 +1273,20 @@ export function sanitizeProps(
   for (const [key, type] of Object.entries(spec)) {
     const value = props[key];
     if (value === undefined || value === null) {
-      if (!type.endsWith("?")) return { ok: false, reason: `props_missing_${key}` };
+      if (!type.endsWith("?"))
+        return { ok: false, reason: `props_missing_${key}` };
       continue;
     }
-    if (!checkPropValue(type, value)) return { ok: false, reason: `props_bad_${key}` };
+    if (!checkPropValue(type, value))
+      return { ok: false, reason: `props_bad_${key}` };
     if (hasEmailLike(value)) return { ok: false, reason: `props_pii_${key}` };
     out[key] =
       type.startsWith("line_items") && Array.isArray(value)
-        ? value.map((x) => ({ product_id: x.product_id, qty: x.qty, value_minor: x.value_minor }))
+        ? value.map((x) => ({
+            product_id: x.product_id,
+            qty: x.qty,
+            value_minor: x.value_minor,
+          }))
         : value;
   }
   if (JSON.stringify(out).length > LIMITS.maxPropsChars) {
@@ -1067,7 +1300,7 @@ export interface ValidateOptions {
    * Who sent it. `browser` (default) is POST /e: the event must belong to
    * `storefront_events` or `app_events`, `consent_updated` and `consent_shown`
    * are refused (only POST /consent writes them) and `source` must fit the
-   * stream. `server` is the Bitsnap backend emitter: any stream, `source` must fit the
+   * stream. `server` is the instapay emitter: any stream, `source` must fit the
    * stream.
    */
   from?: "browser" | "server";
@@ -1127,11 +1360,15 @@ export function validateEnvelope(
     return fail("bad_page_type");
   }
   if (from === "browser") {
-    if (typeof e.host !== "string" || e.host.length === 0) return fail("bad_host");
-    if (typeof e.path !== "string" || !e.path.startsWith("/")) return fail("bad_path");
+    if (typeof e.host !== "string" || e.host.length === 0)
+      return fail("bad_host");
+    if (typeof e.path !== "string" || !e.path.startsWith("/"))
+      return fail("bad_path");
   }
-  if (typeof e.path === "string" && e.path.includes("?")) return fail("path_has_query");
-  if (typeof e.path === "string" && e.path.includes("#")) return fail("path_has_fragment");
+  if (typeof e.path === "string" && e.path.includes("?"))
+    return fail("path_has_query");
+  if (typeof e.path === "string" && e.path.includes("#"))
+    return fail("path_has_fragment");
 
   const lengths: Array<[string, number]> = [
     ["host", LIMITS.host],
@@ -1152,7 +1389,7 @@ export function validateEnvelope(
     if (problem) return fail(problem);
   }
   if (e.visitor_id != null) {
-    if (typeof e.visitor_id !== "string" || !/^[A-Za-z0-9_-]{22}$/.test(e.visitor_id)) {
+    if (typeof e.visitor_id !== "string" || !VISITOR_ID_RE.test(e.visitor_id)) {
       return fail("bad_visitor_id");
     }
   }

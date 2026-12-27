@@ -2,6 +2,12 @@
 
 All notable changes to `@bitsnap/core` will be documented in this file.
 
+## 0.4.1
+
+### Patch Changes
+
+- Bring the analytics contract level with the Bitsnap collector. The browser tracker drops events it does not know, so the shop search (`shop_search_performed`, `shop_search_zero_results`, `shop_search_result_clicked`) and the quote configurators (`quote_*`) of shops hosted by Bitsnap were never sent. The page type `site` is accepted too.
+
 ## 0.4.0
 
 ### Minor Changes
